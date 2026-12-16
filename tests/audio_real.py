@@ -49,6 +49,9 @@ class Real(unittest.TestCase):
         self.assertGreater(len(resultado["alinhamento"]), 20)
         self.assertGreater(resultado["f0_mediana_hz"], 70)
         self.assertGreater(resultado["fonemas_por_segundo"], 0)
+        self.assertGreaterEqual(
+            resultado["articulacao_fonemas_s"], resultado["fonemas_por_segundo"]
+        )
 
     def test_reproducao_sem_hardware(self):
         # Apenas a saída física é substituída. O sinal passa por Piper e miniaudio.
@@ -65,6 +68,31 @@ class Real(unittest.TestCase):
         sinal = sd.play.call_args.args[0]
         self.assertGreater(len(sinal), 24000)
         self.assertGreater(float(np.std(sinal)), 0.001)
+
+    def test_silero_em_fluxo(self):
+        import captura
+
+        for idioma in VOZES:
+            voz_original = self.audio[idioma]
+            x = np.r_[np.zeros(16000), voz_original, np.zeros(64000)].astype("float32")
+            n = captura.BLOCO
+            partes = iter(x[: len(x) // n * n].reshape(-1, n))
+            turno, fim = captura.segmentar(partes, "conversa", lambda: False)
+            self.assertEqual(fim, "fim_da_fala")
+            self.assertGreater(len(turno), len(voz_original) * 0.7)
+            self.assertGreater(len(list(partes)), 10)
+            print("Silero", idioma, round(len(turno) / 16000, 2), fim)
+
+    def test_referencias_compativeis(self):
+        _, vocab = pronuncia.modelo()
+        self.assertGreaterEqual(len(pronuncia.BIBLIOTECA), 100)
+        for chave, item in pronuncia.BIBLIOTECA.items():
+            self.assertEqual(chave, pronuncia.chave(chave))
+            self.assertTrue(item["som"] and item["dica"] and item["ipa"])
+            for variante in item["ipa"]:
+                self.assertFalse(set(variante) - vocab.keys(), chave)
+            for palavra in item.get("par", []):
+                self.assertIn(palavra, pronuncia.BIBLIOTECA)
 
     def test_pausa(self):
         frase = self.audio["fr"]

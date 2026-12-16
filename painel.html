@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Romandie · Caderno de francês</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 18px;
+      }
+      body {
+        margin: 0;
+        background: #f4f6f5;
+        color: #182f36;
+        font:
+          15px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+      }
+      .wrap {
+        width: min(1190px, 93%);
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #e1e8e5;
+      }
+      nav,
+      nav a,
+      .line,
+      .brand,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      nav {
+        min-height: 75px;
+        gap: 32px;
+      }
+      nav a {
+        text-decoration: none;
+        color: #405962;
+        font-weight: 550;
+        font-size: 14px;
+      }
+      nav a:hover {
+        color: #057665;
+      }
+      .brand {
+        font-size: 23px;
+        letter-spacing: -0.8px;
+        font-weight: 740;
+        margin-right: 22px;
+        gap: 10px;
+      }
+      .cross {
+        background: #d9483e;
+        color: white;
+        border-radius: 9px;
+        width: 33px;
+        height: 33px;
+        font: bold 27px/33px Arial;
+        text-align: center;
+      }
+      .priv {
+        margin-left: auto;
+        color: #51726d;
+        font-size: 13px;
+      }
+      .priv:before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        margin-right: 7px;
+        background: #279172;
+      }
+      main {
+        padding: 27px 0 56px;
+      }
+      .hero {
+        background: #133d43;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        min-height: 174px;
+        padding: 31px 36px;
+      }
+      .hero svg {
+        position: absolute;
+        height: 100%;
+        width: 67%;
+        right: 0;
+        top: 0;
+      }
+      .hero div {
+        position: relative;
+        max-width: 60%;
+      }
+      .hero p {
+        color: #d5ebe6;
+        margin: 0;
+      }
+      .hero .eyebrow {
+        color: #acdbcf;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 3vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -1.6px;
+        margin: 9px 0 12px;
+      }
+      h2 {
+        font-size: 22px;
+        letter-spacing: -0.65px;
+      }
+      h3 {
+        font-size: 17px;
+        letter-spacing: -0.35px;
+      }
+      .eyebrow {
+        font-weight: 680;
+        letter-spacing: 1.75px;
+        text-transform: uppercase;
+        font-size: 11px;
+      }
+      .line {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin: 27px 0 14px;
+      }
+      .seg {
+        display: flex;
+        gap: 3px;
+        padding: 4px;
+        background: #e6ece9;
+        border-radius: 11px;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: none;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 6px 15px;
+        color: #516663;
+        font-size: 13px;
+      }
+      button[aria-pressed="true"] {
+        background: white;
+        color: #146254;
+        box-shadow: 0 1px 5px #3048341c;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .box {
+        background: white;
+        border: 1px solid #dfe7e4;
+        padding: 22px;
+        border-radius: 16px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        box-shadow: 0 2px 3px #153d3803;
+      }
+      .metric {
+        font-weight: 720;
+        font-size: 31px;
+        letter-spacing: -1px;
+        margin: 6px 0;
+      }
+      .muted,
+      small {
+        font-size: 13px;
+        color: #526b70;
+        font-weight: 400;
+      }
+      .caption {
+        font-size: 14px;
+        font-weight: 600;
+        color: #46605f;
+      }
+      .split {
+        grid-template-columns: 1fr 1.24fr;
+        margin-top: 16px;
+      }
+      .box > h3 {
+        margin-bottom: 5px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        overflow: visible;
+      }
+      .chart {
+        max-width: 470px;
+        margin: 7px auto 0;
+      }
+      .plot {
+        margin-top: 16px;
+      }
+      select {
+        max-width: 100%;
+        border: 1px solid #d5e0dc;
+        border-radius: 8px;
+        padding: 6px 10px;
+        background: white;
+        font-size: 14px;
+      }
+      select:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #398d82;
+        outline-offset: 3px;
+      }
+      .legend {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #59716e;
+      }
+      .legend i,
+      .dot {
+        display: inline-block;
+        border-radius: 50%;
+        width: 9px;
+        height: 9px;
+        background: var(--tone);
+        margin-right: 6px;
+      }
+      .verde {
+        --tone: #198268;
+      }
+      .amarelo {
+        --tone: #da981a;
+      }
+      .vermelho {
+        --tone: #d85747;
+      }
+      .cinza {
+        --tone: #95a5ad;
+      }
+      #calendar {
+        display: grid;
+        gap: 4px;
+        grid-template-columns: repeat(15, 1fr);
+        margin: 13px 0 8px;
+      }
+      .day {
+        aspect-ratio: 1;
+        border-radius: 5px;
+        background: #eef2f1;
+        display: grid;
+        place-items: center;
+        color: #476064;
+        font-size: 11px;
+      }
+      .done {
+        background: #197965;
+        color: white;
+      }
+      .partial {
+        background: #b4dbce;
+        color: #183a36;
+      }
+      #calendar.week {
+        grid-template-columns: repeat(7, 1fr);
+      }
+      .week .day {
+        aspect-ratio: auto;
+        padding: 7px;
+      }
+      .list {
+        list-style: none;
+        padding: 0;
+        margin: 13px 0 0;
+      }
+      .list li {
+        padding: 10px 0;
+        border-top: 1px solid #e9eeeb;
+        font-size: 14px;
+      }
+      .list small {
+        display: block;
+        margin-top: 3px;
+      }
+      .plans {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .plans .eyebrow {
+        color: #1b7567;
+        margin-bottom: 12px;
+      }
+      .plans p,
+      .area p,
+      .detail {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      .area h3 {
+        display: flex;
+        align-items: center;
+      }
+      details {
+        margin-top: 12px;
+        border-top: 1px solid #e2e8e6;
+        padding-top: 10px;
+      }
+      summary {
+        cursor: pointer;
+        color: #166c5c;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #e8efeb;
+      }
+      th {
+        font-size: 12px;
+        color: #516964;
+      }
+      td:nth-child(2) {
+        font-weight: 700;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .light {
+        background: #e8f2ef;
+        border-color: #d8e6df;
+      }
+      .empty {
+        padding: 23px 0;
+        font-size: 14px;
+        color: #577074;
+      }
+      #periodo {
+        margin-top: 10px;
+      }
+      .foot {
+        margin-top: 23px;
+      }
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .plans,
+        .split {
+          grid-template-columns: 1fr;
+        }
+        nav a {
+          display: none;
+        }
+        .hero div {
+          max-width: 82%;
+        }
+        .hero svg {
+          opacity: 0.6;
+        }
+      }
+      @media (max-width: 560px) {
+        body {
+          font-size: 14px;
+        }
+        .grid {
+          gap: 10px;
+        }
+        .box {
+          padding: 15px;
+        }
+        .hero {
+          padding: 22px 18px;
+        }
+        .hero div {
+          max-width: 100%;
+        }
+        .hero svg {
+          opacity: 0.35;
+        }
+        .brand {
+          font-size: 21px;
+          margin-right: 0;
+        }
+        nav {
+          gap: 8px;
+          min-height: 62px;
+        }
+        nav .priv {
+          font-size: 11px;
+        }
+        .metric {
+          font-size: 25px;
+        }
+        .area {
+          grid-column: span 2;
+        }
+        #calendar {
+          grid-template-columns: repeat(10, 1fr);
+        }
+        .day {
+          font-size: 10px;
+        }
+        .heroline {
+          font-size: 13px;
+        }
+        .seg button {
+          padding: 7px 12px;
+        }
+        .line {
+          margin: 20px 0 12px;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        .caption {
+          font-size: 13px;
+        }
+        .muted,
+        small {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand"><span class="cross">+</span>Romandie</div>
+        <a href="#resumo">Visão geral</a><a href="#habilidades">Competências</a
+        ><a href="#plano">Plano de estudo</a
+        ><span class="priv">Somente neste computador</span>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <svg
+          viewBox="0 0 780 186"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="l">
+              <stop stop-color="#133d43" />
+              <stop offset="1" stop-color="#133d43" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path fill="#28585d" d="M0 0H780V186H0z" />
+          <circle fill="#f3cf92" cx="622" cy="68" r="36" />
+          <path
+            fill="#548181"
+            d="M0 120L180 52 230 82 309 30 377 81 451 62 489 77 553 37 690 111 780 43V186H0Z"
+          />
+          <path
+            fill="#80aba4"
+            d="M230 135L372 84 407 95 507 21 601 105 669 67 780 130V186H230Z"
+          />
+          <path
+            fill="#dbe9df"
+            d="M444 68L507 21 555 64 514 50 506 63 492 44 472 66 477 51Z"
+          />
+          <path
+            fill="#416d6e"
+            d="M507 21L601 105 625 152 532 101 517 68 488 82 506 63 514 50 555 64Z"
+          />
+          <path
+            fill="#285156"
+            d="M0 113L211 93 316 120 439 76 555 137 730 96 780 63V186H0Z"
+          />
+          <path fill="#679b94" d="M180 142H780V186H180Z" />
+          <path
+            fill="#b3d3bd"
+            d="M595 146h58l-9 3h-44zm-19 9h52l-6 2h-50zm35 7h32v2h-30z"
+          />
+          <path
+            fill="#10343c"
+            d="M0 129L240 114 490 142 359 149 420 166 518 186H0ZM780 102L690 122 639 140 730 144 660 170 553 186H780Z"
+          />
+          <path d="M700 125V70" stroke="#fff" stroke-width="2" />
+          <path fill="#ea5146" d="M701 70H733V101H701z" />
+          <path stroke="white" stroke-width="5" d="M717 76v19m-10-10h20" />
+          <path fill="url(#l)" d="M0 0H510V186H0Z" />
+        </svg>
+        <div>
+          <span class="eyebrow">FR-CH &nbsp; / &nbsp; Caderno de estudos</span>
+          <h1>Bonjour, David.</h1>
+          <p id="subtitle" class="heroline"></p>
+        </div>
+      </section>
+      <div class="line" id="resumo">
+        <h2>Meu progresso</h2>
+        <div class="seg" id="ranges"></div>
+      </div>
+      <section class="grid" id="metrics"></section>
+      <section class="grid split">
+        <div class="box">
+          <h3>Perfil de competências</h3>
+          <span class="muted">Índice de prática atual · escala de 0 a 100</span
+          ><svg
+            class="chart"
+            id="radar"
+            viewBox="0 0 420 315"
+            role="img"
+            aria-label="Radar de oito competências"
+          ></svg>
+          <div class="legend">
+            <span class="verde"><i></i>Índice observado</span
+            ><span class="cinza"><i></i>Sem avaliação</span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="line" style="margin: 0">
+            <h3>Evolução</h3>
+            <select id="skill" aria-label="Competência"></select>
+          </div>
+          <div id="periodo" class="muted"></div>
+          <svg
+            id="trend"
+            class="plot"
+            viewBox="0 0 510 148"
+            role="img"
+            aria-label="Evolução do índice de prática"
+          ></svg>
+          <h3>Calendário de estudo</h3>
+          <div id="calendar"></div>
+          <div class="legend">
+            <span class="verde"><i></i>Aula concluída</span
+            ><span>Dia claro com atividade parcial ou sem registro</span>
+          </div>
+        </div>
+      </section>
+      <div class="line" id="habilidades">
+        <h2>Competências e próximos objetivos</h2>
+        <small>O índice de prática não determina o nível CEFR.</small>
+      </div>
+      <div class="box scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Competência</th>
+              <th>CEFR</th>
+              <th>Índice</th>
+              <th>Confiança</th>
+              <th>Evidências</th>
+              <th>Objetivo</th>
+            </tr>
+          </thead>
+          <tbody id="levels"></tbody>
+        </table>
+      </div>
+      <div class="line">
+        <h2>Meu mapa de aprendizagem</h2>
+        <small>Cinza indica evidência insuficiente.</small>
+      </div>
+      <section class="grid" id="areas"></section>
+      <section class="grid split">
+        <div class="box">
+          <h3>Erros recorrentes e recuperação</h3>
+          <ul class="list" id="errors"></ul>
+        </div>
+        <div class="box">
+          <h3>Pronúncia e fluência</h3>
+          <p class="muted">
+            Compare tentativas da mesma frase. Velocidade não mede qualidade.
+          </p>
+          <div id="sounds"></div>
+        </div>
+      </section>
+      <div class="line" id="plano">
+        <h2>O que vou estudar depois</h2>
+        <small>Planejamento personalizado</small>
+      </div>
+      <section id="plans" class="grid plans"></section>
+      <section id="goals" class="grid split"></section>
+      <p class="muted foot">
+        Dados locais · Datas em UTC · Atualize a página para ler as últimas
+        alterações.
+      </p>
+    </main>
+    <script type="application/json" id="data">
+      @@DADOS@@
+    </script>
+    <script nonce="@@NONCE@@">
+      const D = JSON.parse(document.getElementById("data").textContent),
+        $ = (id) => document.getElementById(id);
+      const skills = Object.keys(D.perfis),
+        labels = [
+          "Escuta",
+          "Fala",
+          "Pronúncia",
+          "Gramática",
+          "Vocabulário",
+          "Fluência",
+          "Leitura",
+          "Escrita",
+        ];
+      let range = 30;
+      function add(parent, tag, text = "", cls = "") {
+        const e = document.createElement(tag);
+        e.className = cls;
+        e.textContent = text;
+        parent.append(e);
+        return e;
+      }
+      function svg(parent, tag, attrs, text = "") {
+        const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        e.textContent = text;
+        parent.append(e);
+        return e;
+      }
+      function item(list, title, sub) {
+        const li = add(list, "li", title);
+        if (sub) add(li, "small", sub);
+      }
+      const fmt = (d) => d.slice(8, 10) + "/" + d.slice(5, 7),
+        pct = (x) => Math.round(x * 100) + "%",
+        cap = (s) => s[0].toUpperCase() + s.slice(1);
+      $("subtitle").textContent = D.ultimas.length
+        ? "Última aula em " + fmt(D.ultimas[0].dia) + " · " + D.ultimas[0].tema
+        : "Seu percurso pelo francês da Suíça começa com uma conversa.";
+      for (const n of [7, 30, 90]) {
+        const btn = add($("ranges"), "button", n + " dias");
+        btn.onclick = () => {
+          range = n;
+          draw();
+        };
+      }
+      skills.forEach((h) => {
+        add($("skill"), "option", cap(h)).value = h;
+        const v = D.perfis[h],
+          tr = add($("levels"), "tr");
+        for (const s of [
+          cap(h),
+          v.nivel ? v.nivel + " · " + v.subdivisao : "Em avaliação",
+          v.pontos ?? "—",
+          v.evidencias ? pct(v.confianca) : "—",
+          v.evidencias,
+          v.objetivo,
+        ])
+          add(tr, "td", s);
+      });
+      $("skill").onchange = draw;
+      function metric(title, value, hint) {
+        const el = add($("metrics"), "article", "", "box");
+        add(el, "div", title, "caption");
+        add(el, "div", value, "metric");
+        add(el, "div", hint, "muted");
+      }
+      function draw() {
+        const p = D.periodos[range],
+          a = p.dias,
+          s = p.series[$("skill").value];
+        Array.from($("ranges").children).forEach((b) =>
+          b.setAttribute("aria-pressed", parseInt(b.textContent) === range),
+        );
+        $("metrics").replaceChildren();
+        metric(
+          "Nível de trabalho",
+          D.nivel || "—",
+          D.nivel ? "Consulte o perfil por habilidade" : "Aguardando avaliação",
+        );
+        metric(
+          "Tempo registrado",
+          p.tempo < 60
+            ? p.tempo
+              ? p.tempo + " s"
+              : "—"
+            : Math.floor(p.tempo / 3600) +
+                "h " +
+                Math.floor((p.tempo % 3600) / 60) +
+                "min",
+          p.aulas + " aula(s) no período",
+        );
+        metric(
+          "Vocabulário ativo",
+          D.vocabulario,
+          "Itens em uso autônomo nos últimos 90 dias",
+        );
+        metric(
+          "Retenção FSRS",
+          p.revisoes ? pct(p.lembradas / p.revisoes) : "—",
+          p.revisoes + " revisões · " + D.vencidos + " pendentes",
+        );
+        $("periodo").textContent =
+          fmt(a[0].data) +
+          " a " +
+          fmt(D.hoje) +
+          " · " +
+          s.length +
+          " avaliações em aulas concluídas";
+        const t = $("trend");
+        t.replaceChildren();
+        for (const y of [0, 50, 100]) {
+          const yy = 120 - y;
+          svg(t, "line", {
+            x1: 38,
+            x2: 494,
+            y1: yy,
+            y2: yy,
+            stroke: "#e6edeb",
+          });
+          svg(
+            t,
+            "text",
+            {
+              x: 28,
+              y: yy + 4,
+              "text-anchor": "end",
+              fill: "#698281",
+              "font-size": 12,
+            },
+            y,
+          );
+        }
+        const X = (d) =>
+          40 + (450 * a.findIndex((x) => x.data === d)) / (range - 1);
+        if (!s.length)
+          svg(
+            t,
+            "text",
+            {
+              x: 270,
+              y: 64,
+              "text-anchor": "middle",
+              fill: "#546e74",
+              "font-size": 14,
+            },
+            "Sem avaliações nesta janela",
+          );
+        else {
+          svg(t, "polyline", {
+            points: s.map((x) => X(x[0]) + "," + (120 - x[1])).join(" "),
+            fill: "none",
+            stroke: "#138573",
+            "stroke-width": 3,
+          });
+          for (const [date, value, level] of s) {
+            const c = svg(t, "circle", {
+              cx: X(date),
+              cy: 120 - value,
+              r: 5,
+              fill: "#147766",
+              stroke: "white",
+              "stroke-width": 2,
+            });
+            svg(
+              c,
+              "title",
+              {},
+              fmt(date) +
+                " · " +
+                value +
+                " pontos · " +
+                (level || "Em avaliação"),
+            );
+          }
+        }
+        for (const i of [0, Math.floor(range / 2), range - 1])
+          svg(
+            t,
+            "text",
+            {
+              x: X(a[i].data),
+              y: 142,
+              "text-anchor": "middle",
+              fill: "#597473",
+              "font-size": 12,
+            },
+            fmt(a[i].data),
+          );
+        const cal = $("calendar");
+        cal.replaceChildren();
+        cal.className = range === 7 ? "week" : "";
+        a.forEach((x) => {
+          const el = add(
+            cal,
+            "div",
+            x.data.slice(-2),
+            "day " + (x.aulas ? "done" : x.s ? "partial" : ""),
+          );
+          el.title =
+            x.data + " · " + x.aulas + " aula(s), " + x.s + " s registrados";
+        });
+      }
+      function radar() {
+        const r = $("radar"),
+          point = (i, l) => [
+            210 + l * Math.sin((i * Math.PI) / 4),
+            157 - l * Math.cos((i * Math.PI) / 4),
+          ];
+        for (const l of [117, 88, 58, 29])
+          svg(r, "polygon", {
+            points: skills.map((_, i) => point(i, l).join(",")).join(" "),
+            stroke: "#d7e5df",
+            fill: l === 117 ? "#f7faf9" : "none",
+          });
+        const vals = skills.map((h) => D.perfis[h].pontos);
+        vals.forEach((v, i) => {
+          const [x, y] = point(i, 117);
+          svg(r, "line", { x1: 210, y1: 157, x2: x, y2: y, stroke: "#d7e5df" });
+          const [tx, ty] = point(i, i === 2 || i === 6 ? 164 : 140);
+          svg(
+            r,
+            "text",
+            {
+              x: tx,
+              y: ty + 4,
+              fill: "#45615f",
+              "font-size": 12.5,
+              "text-anchor": "middle",
+            },
+            labels[i],
+          );
+        });
+        if (vals.every((v) => v !== null))
+          svg(r, "polygon", {
+            points: vals.map((v, i) => point(i, v * 1.17).join(",")).join(" "),
+            stroke: "#198268",
+            fill: "#87d7bf",
+            "fill-opacity": 0.4,
+            "stroke-width": 2,
+          });
+        vals.forEach((v, i) => {
+          const [x, y] = point(i, v === null ? 117 : v * 1.17);
+          if (v !== null)
+            svg(r, "line", {
+              x1: 210,
+              y1: 157,
+              x2: x,
+              y2: y,
+              stroke: "#239578",
+              "stroke-width": 2,
+            });
+          const c = svg(r, "circle", {
+            cx: x,
+            cy: y,
+            r: 4,
+            fill: v === null ? "#95a5ad" : "#198268",
+          });
+          svg(c, "title", {}, labels[i] + " · " + (v ?? "Sem avaliação"));
+        });
+      }
+      const temas = skills.flatMap((h) =>
+        D.perfis[h].conteudos.map((t) => ({ ...t, h })),
+      );
+      for (const [cor, titulo] of [
+        ["verde", "O que já sei"],
+        ["amarelo", "Estou aprendendo"],
+        ["vermelho", "Preciso melhorar"],
+        ["cinza", "Ainda sem avaliação"],
+      ]) {
+        const box = add($("areas"), "article", "", "box area " + cor),
+          title = add(box, "h3");
+        add(title, "i", "", "dot");
+        add(title, "span", titulo);
+        const ul = add(box, "ul", "", "list");
+        for (const t of temas.filter((x) => x.cor === cor))
+          item(ul, t.conteudo, cap(t.h) + " · " + t.estado);
+        if (cor === "cinza")
+          skills
+            .filter((h) => !D.perfis[h].evidencias)
+            .forEach((h) => item(ul, cap(h)));
+        if (!ul.children.length)
+          add(box, "p", "Sem registros nesta categoria.", "muted");
+      }
+      D.erros.forEach((x) =>
+        item($("errors"), x.padrao, x.vezes + " ocorrências"),
+      );
+      temas
+        .filter((t) => t.erros)
+        .forEach((t) =>
+          item(
+            $("errors"),
+            t.conteudo + " · " + t.estado,
+            t.acertos_posteriores +
+              " acertos posteriores" +
+              (t.retencao_dias !== null
+                ? " · " + t.retencao_dias + " dias de retenção observada"
+                : ""),
+          ),
+        );
+      if (!$("errors").children.length)
+        item($("errors"), "Nenhum padrão registrado.");
+      for (const grupo of D.sons) {
+        const details = add($("sounds"), "details");
+        add(
+          details,
+          "summary",
+          grupo.frase + " · " + grupo.amostras.length + " tentativa(s)",
+        );
+        const ul = add(details, "ul", "", "list");
+        for (const x of grupo.amostras)
+          item(
+            ul,
+            fmt(x.dia) + " · " + x.tempo + " s · " + x.pausas + " pausa(s)",
+            "Fala " +
+              (x.ritmo ?? "—") +
+              " · Articulação " +
+              (x.articulacao ?? "—") +
+              " fonemas/s",
+          );
+      }
+      if (!D.sons.length)
+        add($("sounds"), "p", "Aguardando amostras compatíveis.", "empty");
+      if (D.agenda) {
+        D.agenda.proximas.forEach((p, i) => {
+          const b = add($("plans"), "article", "", "box");
+          add(
+            b,
+            "div",
+            "Aula " + (i + 1) + " · " + p.minutos + " min · " + p.nivel_tarefa,
+            "eyebrow",
+          );
+          add(b, "h3", p.titulo);
+          add(b, "p", p.metodo);
+          const det = add(b, "details");
+          add(det, "summary", "Por que praticar?");
+          add(det, "p", p.justificativa);
+          add(det, "p", p.desafio);
+          add(det, "p", p.abertura, "muted");
+        });
+        for (const [title, items] of [
+          [
+            "Semana · " + D.agenda.semana.meta_minutos + " min",
+            D.agenda.semana.objetivos,
+          ],
+          ["Próximas quatro semanas", D.agenda.mes],
+        ]) {
+          const box = add($("goals"), "article", "", "box light");
+          add(box, "h3", title);
+          const ul = add(box, "ul", "", "list");
+          [...new Set(items)].forEach((s) => item(ul, s));
+        }
+      } else
+        add(
+          $("plans"),
+          "div",
+          "O professor vai preparar seu plano ao iniciar a aula.",
+          "box",
+        );
+      radar();
+      draw();
+    </script>
+  </body>
+</html>

@@ -57,7 +57,10 @@ class Audio(unittest.TestCase):
                 [SimpleNamespace(text=" Bonjour", no_speech_prob=0.1)],
                 SimpleNamespace(language="fr"),
             )
-            self.assertEqual(voz.ouvir("fr", 2)["texto"], "Bonjour")
+            self.assertEqual(
+                voz.ouvir("fr", 2, autorizado=True, adaptativa=False)["texto"],
+                "Bonjour",
+            )
             sd.rec.assert_called_once_with(
                 96000, samplerate=48000, channels=1, dtype="float32", blocking=True
             )
@@ -90,3 +93,56 @@ class Audio(unittest.TestCase):
             voz.REPETIR_EDGE_APOS["Ariane"] = 0
             voz.falar("À bientôt")
             self.assertEqual(online.await_count, 2)
+
+    def test_adaptativa_sem_fala_cancelamento_e_overflow(self):
+        from contextlib import nullcontext
+
+        import captura
+
+        sd = Mock()
+        stream = Mock()
+        sd.InputStream.return_value = nullcontext(stream)
+        stream.read.return_value = (np.zeros(1536, dtype="float32"), False)
+
+        def gravar(stop=False):
+            return captura.gravar(
+                sd, 16000, "conversa", 22, lambda: stop, voz.normalizar
+            )
+
+        self.assertEqual(gravar(True)[1], "cancelado")
+        stream.read.assert_not_called()
+        self.assertEqual(gravar()[1], "sem_fala")
+        self.assertLess(stream.read.call_count, 90)
+        stream.read.return_value = (None, True)
+        with self.assertRaises(RuntimeError):
+            gravar()
+
+    def test_continua_apenas_autorizada(self):
+        with (
+            patch.object(
+                voz, "_ouvir", return_value={"texto": "Pausar", "comando": "pausar"}
+            ) as mic,
+            patch.object(voz, "_falar", return_value={"motor": "texto"}) as falar,
+            patch.dict(voz.ULTIMOS, clear=True),
+        ):
+            with self.assertRaises(ValueError):
+                voz.turno("Bonjour", "t")
+            falar.assert_not_called()
+            self.assertFalse(voz.turno("Bonjour", "t", True)["continuar"])
+            mic.assert_not_called()
+            falar.return_value = {"motor": "Piper"}
+            for _ in range(2):
+                self.assertFalse(
+                    voz.turno("Bonjour", "t2", True, tipo="entrevista")["continuar"]
+                )
+            mic.assert_called_once_with("fr", 60, None, "t2", "entrevista", True)
+
+    def test_cancelar_e_liberar_dispositivo(self):
+        with patch.dict("sys.modules", {"sounddevice": Mock()}):
+            with voz.exclusivo():
+                self.assertTrue(voz.interromper()["interrompido"])
+                self.assertTrue(voz.PARAR.is_set())
+                with self.assertRaises(RuntimeError):
+                    voz.falar("Salut")
+            with voz.exclusivo():
+                self.assertFalse(voz.PARAR.is_set())

@@ -26,6 +26,30 @@ jobs:
           if not exist .codex\config.toml exit /b 1
           call Diagnostico.cmd || exit /b 1
           git diff --exit-code
+      - name: Simular uma atualização local em uma cópia descartável
+        shell: bash
+        run: |
+          git switch -c base-ci
+          git -c user.email=ci@localhost -c user.name=ci commit -qm ci --allow-empty
+          git switch -c teste-ci HEAD~
+          git branch -u base-ci
+      - name: Testar Atualizar.cmd, backup e retomada
+        shell: cmd
+        run: |
+          .venv\Scripts\python.exe aula.py iniciar cenario=ia || exit /b 1
+          call Atualizar.cmd --sem-modelo || exit /b 1
+          if not exist "data\backups\*.sqlite3" exit /b 1
+          .venv\Scripts\python.exe -c "import memoria as m; assert m.iniciar()['cenario']=='ia'"
+      - name: Conferir descoberta do agente no Codex CLI sem login
+        shell: bash
+        run: |
+          npm install --prefix .bootstrap/cliente --no-fund --no-audit @openai/codex@0.178.0
+          export PATH="$PWD/.bootstrap/cliente/node_modules/.bin:$PATH"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            .venv/Scripts/python.exe -m tests.codex_cli
+          else
+            .venv/bin/python -m tests.codex_cli
+          fi
       - name: Sondar Edge com frases públicas, sem microfone ou reprodução
         shell: cmd
         run: .venv\Scripts\python.exe -m tests.edge_online
@@ -49,11 +73,38 @@ jobs:
         run: |
           python3 -m pip install uv==0.13.9
           uv sync --locked --extra acustica --extra voz-local --python 3.12
+      - name: Simular uma atualização local em uma cópia descartável
+        shell: bash
+        run: |
+          git switch -c base-ci
+          git -c user.email=ci@localhost -c user.name=ci commit -qm ci --allow-empty
+          git switch -c teste-ci HEAD~
+          git branch -u base-ci
+      - name: Atualizar ambiente e registrar MCP local
+        run: |
+          .venv/bin/python preparar.py --sem-modelo
+          .venv/bin/python aula.py iniciar cenario=ia
+          .venv/bin/python aula.py backup
+          git pull --ff-only
+          uv sync --locked --extra acustica --extra voz-local --python 3.12
+          .venv/bin/python preparar.py --sem-modelo
+          .venv/bin/python -c "import memoria as m; assert m.iniciar()['cenario']=='ia'"
+      - name: Conferir descoberta do agente no Codex CLI sem login
+        shell: bash
+        run: |
+          npm install --prefix .bootstrap/cliente --no-fund --no-audit @openai/codex@0.178.0
+          export PATH="$PWD/.bootstrap/cliente/node_modules/.bin:$PATH"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            .venv/Scripts/python.exe -m tests.codex_cli
+          else
+            .venv/bin/python -m tests.codex_cli
+          fi
       - name: Preparar modelos de teste e de produção
         run: .venv/bin/python -m tests.audio_real --baixar
       - name: Testar offline com síntese FR e PT-BR, Whisper, IPA, CTC, F0 e pausas
         env:
           HF_HUB_OFFLINE: '1'
         run: |
+          .venv/bin/python diagnostico.py
           .venv/bin/python -m tests.audio_real
           .venv/bin/python -m unittest discover -s tests -v

@@ -25,7 +25,7 @@ class Aula(unittest.TestCase):
             self.assertEqual(plano["cenario"], esperado)
             self.assertEqual(len(plano["termos"]), 3)
             m.encerrar(plano["aula"], "Essai", "Encore", "A1")
-        self.assertEqual(len(set(vistos)), 9)
+        self.assertEqual(len(set(vistos)), 22)
         self.assertEqual(m.iniciar()["cenario"], "trem")
 
     def test_retomada_e_protecao_do_historico(self):

@@ -25,6 +25,9 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
             "voz_local.py",
             "teacher_fr.json",
             "pronuncia.py",
+            "captura.py",
+            "fonetica.json",
+            "pedagogia.py",
         ):
             shutil.copy(preparar.RAIZ / arquivo, self.raiz)
 
@@ -46,7 +49,7 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
         params = StdioServerParameters(command=conf["command"], args=conf["args"])
         async with stdio_client(params) as canais, ClientSession(*canais) as cliente:
             await cliente.initialize()
-            self.assertEqual(len((await cliente.list_tools()).tools), 14)
+            self.assertEqual(len((await cliente.list_tools()).tools), 18)
 
             async def chamar(nome, **args):
                 resultado = await cliente.call_tool(nome, args)
@@ -77,6 +80,31 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
                 total=2,
                 evidencia="Tempo verbal",
             )
+            await chamar(
+                "desempenho",
+                aula=aula,
+                evento="t1",
+                habilidade="gramática",
+                acertos=1,
+                total=1,
+                evidencia="Je suis arrivé",
+                nivel="A2",
+                modalidade="oral",
+                resultado="independente",
+                tipo="relato",
+                contexto="reunião",
+                conteudo="passé composé",
+                independente=True,
+                pistas=0,
+                dificuldade=2,
+                confianca=0.9,
+            )
+            self.assertTrue((await cliente.call_tool("ouvir", {})).isError)
+            self.assertTrue(
+                (
+                    await cliente.call_tool("turno", {"texto": "salut", "evento": "a"})
+                ).isError
+            )
             c = await chamar(
                 "vocabulario", aula=aula, frances="déployer", portugues="implantar"
             )
@@ -88,6 +116,8 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
                 plano="Entrevista",
                 nivel="A2",
             )
+            rel = await chamar("relatorio", aula=aula)
+            self.assertEqual(rel["resultados"], {"independente": 1})
             self.assertEqual((await chamar("progresso"))["nivel"], "A2")
             self.assertTrue(
                 (await cliente.call_tool("ouvir", {"segundos": 80})).isError

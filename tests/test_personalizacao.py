@@ -24,7 +24,7 @@ class Perfil(unittest.TestCase):
 
     def test_sincronia(self):
         cenas = curso.validar(self.perfil)
-        self.assertEqual(len(cenas), 9)
+        self.assertEqual(len(cenas), 22)
         for id, cena in cenas.items():
             self.assertEqual(set(cena["levels"]), set(curso.NIVEIS))
             self.assertEqual(cena["vocabulary"], curso.CENARIOS[id][-1])
@@ -149,7 +149,8 @@ class Memoria(unittest.TestCase):
         n = m.iniciar("academia")["aula"]
         m.encerrar(n, "Acertou o horário", "Confirmar", "A1", 1, 1)
         perfil = m.progresso()
-        self.assertEqual(perfil["progressao"]["sondar_nivel"], "A2")
+        self.assertIsNone(perfil["progressao"]["sondar_nivel"])
+        self.assertEqual(perfil["progressao"]["por_habilidade"], {})
         self.assertEqual(perfil["nivel"], "A1")
         self.assertEqual(perfil["habilidades"]["compreensão oral"]["total"], 3)
 
