@@ -1,5 +1,9 @@
 """Planos de aula. Os dados nos diálogos são fictícios."""
 
+import json
+from pathlib import Path
+from functools import lru_cache
+
 ETAPAS = [
     ("Conversa livre", 3),
     ("Recuperação de erros e cartões", 5),
@@ -114,16 +118,87 @@ CENARIOS = {
 }
 
 
-def roteiro(cenario, etapa):
-    meta, abertura, imprevisto, ditado, termos = CENARIOS[cenario]
+DURACOES = (5, 15, 30, 45, 60)
+NIVEIS = ("A1", "A2", "B1", "B2", "C1", "C2")
+METODOS = {
+    "compreensão oral": "Ditado sem legenda e confirmação de um detalhe",
+    "expressão oral": "Roleplay com imprevisto e reformulação",
+    "pronúncia": "Pares mínimos e shadowing com uma segunda tentativa",
+    "gramática": "Recuperação ativa de uma estrutura em duas frases novas",
+    "vocabulário": "Active recall de cartões FSRS vencidos em contexto",
+    "fluência": "Conversa livre com reconto sem roteiro",
+    "leitura": "Localizar uma condição num aviso ou contrato",
+    "escrita": "Redigir e revisar uma mensagem para o interlocutor",
+}
+
+
+def validar(perfil):
+    cenas = perfil["scenarios"]
+    ids = [c["id"] for c in cenas]
+    if len(set(ids)) != len(ids) or set(ids) != set(CENARIOS):
+        raise ValueError("IDs inválidos, ausentes ou duplicados em teacher_fr.json")
+    for cena in cenas:
+        if (
+            set(cena["levels"]) != set(NIVEIS)
+            or cena["vocabulary"] != CENARIOS[cena["id"]][4]
+        ):
+            raise ValueError(f"Níveis ou vocabulário incoerentes em {cena['id']}")
+        for chave in (
+            "name",
+            "description",
+            "goal",
+            "swiss",
+            "criteria",
+            "opening",
+            "twist",
+        ):
+            if not cena[chave]:
+                raise ValueError(chave)
+        for chave in ("questions", "dialogues", "twists", "listening", "pronunciation"):
+            if len(cena[chave]) < 2:
+                raise ValueError(chave)
+    return {c["id"]: c for c in cenas}
+
+
+@lru_cache
+def perfil():
+    return validar(
+        json.loads(
+            Path(__file__).with_name("teacher_fr.json").read_text(encoding="utf-8")
+        )
+    )
+
+
+def roteiro(cenario, etapa, minutos=30, rodada=0, nivel="A1"):
+    if minutos not in DURACOES:
+        raise ValueError("Duração inválida.")
+    meta, _, _, _, termos = CENARIOS[cenario]
+    cena = perfil()[cenario]
+
+    def variante(chave):
+        itens = cena[chave]
+        return itens[rodada % len(itens)]
+
+    # Escalar em segundos mantém as sete etapas mesmo numa aula de cinco minutos.
+    segundos = [m * minutos * 2 for _, m in ETAPAS]
     return {
         "cenario": cenario,
         "objetivo": meta,
-        "abertura": abertura,
-        "imprevisto": imprevisto,
-        "ditado": ditado,
+        "abertura": variante("questions"),
+        "imprevisto": variante("twists"),
+        "ditado": variante("listening")["text"],
         "termos": termos,
-        "etapas": ETAPAS,
+        "etapas": [(nome, s / 60) for (nome, _), s in zip(ETAPAS, segundos)],
         "etapa_atual": etapa,
-        "minutos_previstos": sum(m for _, m in ETAPAS[:etapa]),
+        "minutos_previstos": sum(segundos[:etapa]) / 60,
+        "duracao": minutos,
+        "segundos_por_etapa": segundos,
+        "variacao": rodada + 1,
+        "dialogo": variante("dialogues"),
+        "escuta": variante("listening"),
+        "pronuncia": variante("pronunciation"),
+        "regional": cena["swiss"],
+        "nivel": nivel,
+        "desafio": cena["levels"][nivel],
+        "criterios": cena["criteria"],
     }

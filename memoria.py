@@ -1,15 +1,16 @@
 """Memória local de um aluno. As datas persistidas são UTC."""
 
 import sqlite3
+import json
 from contextlib import closing, contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from fsrs import Card, Rating, Scheduler
 from pydantic import Field
 
-from curso import CENARIOS, roteiro
+from curso import CENARIOS, METODOS, DURACOES, roteiro
 
 PASTA = Path(__file__).resolve().parent / "data"
 NIVEL = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -35,6 +36,22 @@ CREATE TABLE IF NOT EXISTS erros (
     id INTEGER PRIMARY KEY, aula INTEGER REFERENCES aulas, categoria TEXT,
     padrao TEXT, tentativa TEXT, correcao TEXT
 );
+CREATE TABLE IF NOT EXISTS sessoes (
+    aula INTEGER PRIMARY KEY REFERENCES aulas, plano TEXT NOT NULL, estado TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS eventos (
+    aula INTEGER REFERENCES aulas, tipo TEXT NOT NULL, chave TEXT NOT NULL,
+    resposta TEXT NOT NULL, PRIMARY KEY(aula,tipo,chave)
+);
+CREATE TABLE IF NOT EXISTS desempenho (
+    aula INTEGER REFERENCES aulas, habilidade TEXT NOT NULL, evento TEXT NOT NULL,
+    acertos INTEGER NOT NULL, total INTEGER NOT NULL, evidencia TEXT NOT NULL, instante TEXT NOT NULL,
+    PRIMARY KEY (aula,habilidade,evento)
+);
+CREATE TABLE IF NOT EXISTS amostras (
+    aula INTEGER REFERENCES aulas, captura TEXT PRIMARY KEY, referencia TEXT NOT NULL,
+    metricas TEXT NOT NULL, instante TEXT NOT NULL
+);
 """
 
 
@@ -52,6 +69,13 @@ def banco():
     with closing(sqlite3.connect(PASTA / "romandie.sqlite3", timeout=10)) as db:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
+        if (
+            db.execute("SELECT 1 FROM sqlite_master WHERE name='aulas'").fetchone()
+            and not db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='sessoes'"
+            ).fetchone()
+        ):
+            backup()
         db.executescript(ESQUEMA)
         with db:
             db.execute("BEGIN IMMEDIATE")
@@ -71,6 +95,134 @@ def linhas(db, sql, *params):
     return [dict(row) for row in db.execute(sql, params)]
 
 
+def _anterior(db, aula, tipo, chave):
+    linha = db.execute(
+        "SELECT resposta FROM eventos WHERE aula=? AND tipo=? AND chave=?",
+        (aula, tipo, chave),
+    ).fetchone()
+    return json.loads(linha[0]) if linha else None
+
+
+def _salvar(db, aula, tipo, chave, resultado):
+    if chave:
+        db.execute(
+            "INSERT INTO eventos VALUES(?,?,?,?)",
+            (aula, tipo, chave, json.dumps(resultado)),
+        )
+    return resultado
+
+
+def desempenho(
+    aula: int,
+    habilidade: Literal[
+        "compreensão oral",
+        "expressão oral",
+        "pronúncia",
+        "gramática",
+        "vocabulário",
+        "fluência",
+        "leitura",
+        "escrita",
+    ],
+    evento: Texto,
+    acertos: int,
+    total: int,
+    evidencia: Texto,
+    captura: str | None = None,
+) -> dict[str, Any]:
+    """Guarde uma tarefa observada por chave estável. Para pronúncia, exija captura acústica salva. Não atribua notas de fonema."""
+    if habilidade not in METODOS or total <= 0 or not 0 <= acertos <= total:
+        raise ValueError("Habilidade ou contagem inválida.")
+    with banco() as db:
+        aberta(db, aula)
+        if habilidade == "pronúncia":
+            dado = db.execute(
+                "SELECT metricas FROM amostras WHERE aula=? AND captura=?",
+                (aula, captura),
+            ).fetchone()
+            if not dado or not json.loads(dado[0]).get("alinhamento"):
+                raise ValueError("Sem alinhamento acústico utilizável.")
+        cur = db.execute(
+            """INSERT INTO desempenho VALUES(?,?,?,?,?,?,?)
+            ON CONFLICT(aula,habilidade,evento) DO NOTHING""",
+            (aula, habilidade, evento, acertos, total, evidencia, iso(agora())),
+        )
+        return {"registrado": bool(cur.rowcount), "evento": evento}
+
+
+def _habilidades(db):
+    dados = {}
+    for habilidade in METODOS:
+        recentes = linhas(
+            db,
+            """SELECT aula,acertos,total,evidencia FROM desempenho
+            WHERE habilidade=? ORDER BY instante DESC LIMIT 10""",
+            habilidade,
+        )
+        dados[habilidade] = {
+            "acertos": sum(r["acertos"] for r in recentes),
+            "total": sum(r["total"] for r in recentes),
+            "recentes": recentes[:3],
+        }
+    return dados
+
+
+def _semana(db):
+    limite = iso(agora() - timedelta(days=7))
+    return {
+        "desde_utc": limite,
+        "aulas": linhas(
+            db,
+            "SELECT cenario,nivel,plano FROM aulas WHERE fim>=? ORDER BY fim DESC",
+            limite,
+        ),
+        "habilidades": linhas(
+            db,
+            "SELECT habilidade,sum(acertos) AS acertos,sum(total) AS total FROM desempenho WHERE instante>=? GROUP BY habilidade",
+            limite,
+        ),
+        "revisoes": linhas(
+            db,
+            "SELECT nota,count(*) AS quantidade FROM revisoes WHERE instante>=? GROUP BY nota",
+            limite,
+        ),
+        "padroes": linhas(
+            db,
+            "SELECT padrao,count(*) AS vezes FROM erros JOIN aulas ON aulas.id=erros.aula WHERE fim>=? GROUP BY padrao ORDER BY vezes DESC LIMIT 5",
+            limite,
+        ),
+    }
+
+
+def _estrategia(db):
+    habilidades = _habilidades(db)
+    taxas = {
+        k: v["acertos"] / v["total"]
+        for k, v in habilidades.items()
+        if v["total"] and v["acertos"] < v["total"]
+    }
+    if taxas:
+        foco = min(taxas, key=taxas.get)
+    elif db.execute(
+        "SELECT 1 FROM cartoes WHERE vencimento<=?", (iso(agora()),)
+    ).fetchone():
+        foco = "vocabulário"
+    else:
+        erro = db.execute(
+            "SELECT categoria FROM erros GROUP BY categoria ORDER BY count(*) DESC,max(id) DESC LIMIT 1"
+        ).fetchone()
+        foco = {
+            "gramática": "gramática",
+            "léxico": "vocabulário",
+            "escuta": "compreensão oral",
+        }.get(erro[0] if erro else None, "expressão oral")
+    return {
+        "foco": foco,
+        "metodo": METODOS[foco],
+        "evidencias": habilidades[foco]["recentes"],
+    }
+
+
 def progresso() -> dict[str, Any]:
     """Consulte nível, plano, aula aberta, evolução oral, erros e cartões para revisão."""
     with banco() as db:
@@ -84,6 +236,13 @@ def progresso() -> dict[str, Any]:
         return {
             "nivel": historico[0]["nivel"] if historico else "A1 provisório",
             "cenarios": list(CENARIOS),
+            "habilidades": _habilidades(db),
+            "semana": _semana(db),
+            "sugestao": _estrategia(db),
+            "ultimas_analises": linhas(
+                db,
+                "SELECT referencia,captura,instante FROM amostras ORDER BY instante DESC LIMIT 5",
+            ),
             "aula_atual": dict(atual) if atual else None,
             "ultimas_aulas": historico,
             "dificuldades": linhas(
@@ -119,7 +278,11 @@ def progresso() -> dict[str, Any]:
         }
 
 
-def iniciar(cenario: str | None = None) -> dict[str, Any]:
+def iniciar(
+    cenario: str | None = None,
+    minutos: Literal[5, 15, 30, 45, 60] = 30,
+    modo: Literal["aula", "nivelamento", "semanal", "livre"] = "aula",
+) -> dict[str, Any]:
     """Abra ou retome a única aula ativa. Sem cenário, alterne a partir de trem."""
     with banco() as db:
         atual = db.execute("SELECT * FROM aulas WHERE fim IS NULL").fetchone()
@@ -127,6 +290,8 @@ def iniciar(cenario: str | None = None) -> dict[str, Any]:
             raise ValueError(
                 "Há uma aula em andamento. Retome ou encerre antes de trocar."
             )
+        if minutos not in DURACOES:
+            raise ValueError("Duração inválida.")
         if not atual:
             if cenario is None:
                 ultima = db.execute(
@@ -140,20 +305,89 @@ def iniciar(cenario: str | None = None) -> dict[str, Any]:
                 "INSERT INTO aulas(cenario,inicio) VALUES(?,?)", (cenario, iso(agora()))
             ).lastrowid
             atual = aberta(db, aula)
-        return dict(
-            aula=atual["id"],
+        aula = atual["id"]
+        sessao = db.execute(
+            "SELECT plano,estado FROM sessoes WHERE aula=?", (aula,)
+        ).fetchone()
+        if not sessao:
+            anterior = db.execute(
+                "SELECT nivel FROM aulas WHERE fim IS NOT NULL ORDER BY id DESC LIMIT 1"
+            ).fetchone()
+            rodada = db.execute(
+                "SELECT count(*) FROM aulas WHERE cenario=? AND fim IS NOT NULL",
+                (atual["cenario"],),
+            ).fetchone()[0]
+            plano = roteiro(
+                atual["cenario"], 1, minutos, rodada, anterior[0] if anterior else "A1"
+            )
+            plano.update(_estrategia(db), modo=modo)
+            if modo == "semanal":
+                plano.update(
+                    balanco=_semana(db),
+                    metodo="Recuperar erros e vocabulário da semana em outro contexto",
+                )
+            if modo == "nivelamento":
+                plano.update(
+                    metodo="Sondagem progressiva sem pistas",
+                    sondagem=[
+                        "Apresente-se e faça um pedido.",
+                        "Explique um imprevisto passado.",
+                        "Negocie uma solução e defenda uma alternativa.",
+                        "Reformule em outro registro e explique uma nuance.",
+                    ],
+                )
+            if modo == "livre":
+                plano["metodo"] = "Conversação livre com reformulação ao final"
+            db.execute(
+                "INSERT INTO sessoes(aula,plano) VALUES(?,?)", (aula, json.dumps(plano))
+            )
+            estado = {}
+        else:
+            plano, estado = map(json.loads, sessao)
+        plano.update(
+            aula=aula,
             inicio=atual["inicio"],
+            etapa_atual=atual["etapa"],
             ponto=atual["ponto"],
-            **roteiro(atual["cenario"], atual["etapa"]),
+            estado=estado,
         )
+        plano["minutos_previstos"] = (
+            sum(plano["segundos_por_etapa"][: atual["etapa"]]) / 60
+        )
+        return plano
 
 
 def marcar_etapa(
-    aula: int, etapa: Annotated[int, Field(ge=1, le=7)], ponto: Texto
+    aula: int,
+    etapa: Annotated[int, Field(ge=1, le=7)],
+    ponto: Texto,
+    pergunta: Texto | None = None,
+    turno: int | None = None,
+    placar: str | None = None,
+    preferencias: str | None = None,
+    orientacao: Texto | None = None,
+    pausada: bool | None = None,
 ) -> dict[str, Any]:
     """Salve a etapa que começa e uma nota curta para retomar depois."""
     with banco() as db:
         aberta(db, aula)
+        row = db.execute("SELECT estado FROM sessoes WHERE aula=?", (aula,)).fetchone()
+        if row:
+            estado = json.loads(row[0])
+            if turno is not None and turno < estado.get("turno", 0):
+                raise ValueError("Turno antigo.")
+            campos = dict(
+                pergunta=pergunta,
+                turno=turno,
+                placar=placar,
+                preferencias=preferencias,
+                orientacao=orientacao,
+                pausada=pausada,
+            )
+            estado.update({k: v for k, v in campos.items() if v is not None})
+            db.execute(
+                "UPDATE sessoes SET estado=? WHERE aula=?", (json.dumps(estado), aula)
+            )
         db.execute(
             "UPDATE aulas SET etapa=?, ponto=? WHERE id=?", (etapa, ponto.strip(), aula)
         )
@@ -188,9 +422,13 @@ def vocabulario(aula: int, frances: Texto, portugues: Texto) -> dict[str, Any]:
         return {"cartao": numero, "novo": True, "portugues": portugues}
 
 
-def revisar(aula: int, cartao: int, nota: Literal[1, 2, 3, 4]) -> dict[str, Any]:
+def revisar(
+    aula: int, cartao: int, nota: Literal[1, 2, 3, 4], evento: Texto | None = None
+) -> dict[str, Any]:
     """Registre uma tentativa vencida. 1 esqueceu, 2 difícil, 3 bom, 4 fácil."""
     with banco() as db:
+        if registrado := _anterior(db, aula, "revisar", evento):
+            return registrado
         aberta(db, aula)
         linha = db.execute(
             "SELECT estado FROM cartoes WHERE id=?", (cartao,)
@@ -210,7 +448,13 @@ def revisar(aula: int, cartao: int, nota: Literal[1, 2, 3, 4]) -> dict[str, Any]
             "INSERT INTO revisoes(cartao,aula,nota,instante,log) VALUES(?,?,?,?,?)",
             (cartao, aula, nota, iso(instante), log.to_json()),
         )
-        return {"cartao": cartao, "proxima_utc": iso(atualizado.due)}
+        return _salvar(
+            db,
+            aula,
+            "revisar",
+            evento,
+            {"cartao": cartao, "proxima_utc": iso(atualizado.due)},
+        )
 
 
 def registrar_erro(
@@ -219,16 +463,19 @@ def registrar_erro(
     padrao: Texto,
     tentativa: Texto,
     correcao: Texto,
+    evento: Texto | None = None,
 ) -> dict[str, Any]:
     """Guarde um erro confirmado, com rótulo estável para contar reincidências."""
     with banco() as db:
+        if registrado := _anterior(db, aula, "registrar_erro", evento):
+            return registrado
         aberta(db, aula)
         erro = db.execute(
             """INSERT INTO erros(aula,categoria,padrao,tentativa,correcao)
             VALUES(?,?,?,?,?)""",
             (aula, categoria, padrao.strip().casefold(), tentativa, correcao),
         )
-        return {"erro": erro.lastrowid}
+        return _salvar(db, aula, "registrar_erro", evento, {"erro": erro.lastrowid})
 
 
 def backup() -> dict[str, Any]:
@@ -261,6 +508,25 @@ def encerrar(
         raise ValueError("Informe o par acertos e perguntas válido ou omita ambos.")
     with banco() as db:
         aberta(db, aula)
+        if (
+            perguntas is not None
+            and not db.execute(
+                "SELECT 1 FROM desempenho WHERE aula=? AND habilidade='compreensão oral'",
+                (aula,),
+            ).fetchone()
+        ):
+            db.execute(
+                "INSERT INTO desempenho VALUES(?,?,?,?,?,?,?)",
+                (
+                    aula,
+                    "compreensão oral",
+                    "balanço",
+                    acertos,
+                    perguntas,
+                    "Perguntas de áudio na aula",
+                    iso(agora()),
+                ),
+            )
         db.execute(
             """UPDATE aulas SET fim=?, resumo=?, plano=?, nivel=?, acertos=?, perguntas=?
             WHERE id=?""",
@@ -272,3 +538,20 @@ def encerrar(
     except (OSError, sqlite3.Error) as exc:
         resultado["aviso"] = f"Aula salva. Repita o backup. {exc}"
     return resultado
+
+
+def planejar(
+    aula: int, motivo: Literal["abertura", "dificuldade"] = "abertura"
+) -> dict[str, Any]:
+    """Reserve uma única delegação ao teacher_fr por motivo. A conversa principal faz a chamada nativa."""
+    with banco() as db:
+        aberta(db, aula)
+        if _anterior(db, aula, "planejar", motivo):
+            return {"delegar": False, "motivo": "Reserva já usada nesta aula."}
+        return _salvar(
+            db,
+            aula,
+            "planejar",
+            motivo,
+            {"delegar": True, "agente": "teacher_fr", "motivo": motivo},
+        )
