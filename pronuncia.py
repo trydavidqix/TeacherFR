@@ -12,25 +12,19 @@ MODELO = "Cnam-LMSSC/wav2vec2-french-phonemizer-v2"
 REVISAO = "3f8280323ae80391119991e4937b4503dc3f056d"
 TAXA = 16000
 # IPA amplo. Não é uma norma de sotaque. | é o separador do modelo.
-REFERENCIAS = {
-    "tu": ["ty"],
-    "tout": ["tu"],
-    "la rue": ["la|ʁy"],
-    "la roue": ["la|ʁu"],
-    "un train": ["œ̃|tʁɛ̃", "ɛ̃|tʁɛ̃"],
-    "bon pain": ["bɔ̃|pɛ̃"],
-    "les amis": ["lez|ami", "le|zami"],
-    "une erreur": ["yn|ɛʁœʁ"],
-    "le sport": ["lə|spɔʁ"],
-    "le lait": ["lə|lɛ", "lə|le"],
-    "le thé": ["lə|te"],
-    "bonjour": ["bɔ̃ʒuʁ"],
-    "vous avez": ["vuz|ave", "vu|zave"],
-    "bonjour je voudrais un billet pour lausanne s'il vous plaît": [
-        "bɔ̃ʒuʁ|ʒə|vudʁɛ|œ̃|bijɛ|puʁ|lozan|sil|vu|plɛ",
-        "bɔ̃ʒuʁ|ʒə|vudʁɛz|œ̃|bijɛ|puʁ|lozan|sil|vu|plɛ",
-    ],
-}
+BIBLIOTECA = json.loads(
+    Path(__file__).with_name("fonetica.json").read_text(encoding="utf-8")
+)
+REFERENCIAS = {k: v["ipa"] for k, v in BIBLIOTECA.items()}
+
+
+def exercicio(som: str, rodada: int = 0) -> dict[str, object]:
+    """Selecione uma referência para shadowing ou um par mínimo sem ativar o microfone."""
+    itens = [s for s, v in BIBLIOTECA.items() if v["som"] == som]
+    if not itens:
+        return {"sons": sorted({v["som"] for v in BIBLIOTECA.values()})}
+    frase = itens[rodada % len(itens)]
+    return {"referencia": frase, **BIBLIOTECA[frase]}
 
 
 def chave(texto):
@@ -225,6 +219,8 @@ def analisar(audio, referencia):
         "pausas_s": pausas,
         "fracao_falada": round(1 - sum(pausas) / duracao, 3),
     }
+    info["som"] = BIBLIOTECA.get(chave(referencia), {}).get("som")
+    info["protocolo"] = "silero16k-ctc-" + REVISAO[:8]
     try:
         info.update(prosodia(audio[inicio:fim]))
     except (ImportError, RuntimeError, ValueError, OSError) as exc:
@@ -237,6 +233,8 @@ def analisar(audio, referencia):
         info["origem_ctc_s"] = round(margem / TAXA, 3)
         if duracao >= 2 and info.get("alinhamento"):
             info["fonemas_por_segundo"] = round(len(info["alinhamento"]) / duracao, 2)
+            falado = sum(x["end"] - x["start"] for x in partes) / TAXA
+            info["articulacao_fonemas_s"] = round(len(info["alinhamento"]) / falado, 2)
     except Exception as erro:
         info["aviso"] = (
             f"Fonemas indisponíveis ({type(erro).__name__}). Confira Instalar.cmd --acustica."

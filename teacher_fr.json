@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "agent": "teacher_fr",
   "native": "pt-BR",
   "target": "fr-CH",
@@ -71,13 +71,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear destino e via com apoio visual.",
         "A2": "Pedir e confirmar destino e via em frases curtas.",
         "B1": "Sem roteiro, propor uma nova ligação após um atraso.",
         "B2": "Comparar duas maneiras de propor uma nova ligação após um atraso e justificar a escolha.",
         "C1": "Com registro adequado, contestar um reembolso parcial com tato.",
         "C2": "Usar nuances e reformulação espontânea para contestar um reembolso parcial com tato em dois registros."
-      }
+      },
+      "core": [
+        "Comprar uma ida simples de Genève-Cornavin a Lausanne e confirmar a via.",
+        "Bonjour ! Vous avez un abonnement demi-tarif ?",
+        "Le prochain train est supprimé. Qu'est-ce que vous préférez faire ?",
+        "Le train pour Lausanne partira à huit heures dix de la voie sept."
+      ]
     },
     {
       "id": "aluguel",
@@ -145,13 +152,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear aluguel e encargos com apoio visual.",
         "A2": "Pedir e confirmar aluguel e encargos em frases curtas.",
         "B1": "Sem roteiro, renegociar a data da visita.",
         "B2": "Comparar duas maneiras de renegociar a data da visita e justificar a escolha.",
         "C1": "Com registro adequado, redigir uma objeção diplomática a uma cláusula ambígua.",
         "C2": "Usar nuances e reformulação espontânea para redigir uma objeção diplomática a uma cláusula ambígua em dois registros."
-      }
+      },
+      "core": [
+        "Marcar com uma régie a visita de um apartamento em Lausanne.",
+        "Vous appelez pour le deux-pièces et demie à louer ?",
+        "La visite de jeudi est complète. Vous êtes libre vendredi matin ?",
+        "Le loyer est de mille sept cents francs, charges comprises."
+      ]
     },
     {
       "id": "entrevista",
@@ -217,13 +231,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear cargo e disponibilidade com apoio visual.",
         "A2": "Pedir e confirmar cargo e disponibilidade em frases curtas.",
         "B1": "Sem roteiro, relatar uma entrega sob pressão.",
         "B2": "Comparar duas maneiras de relatar uma entrega sob pressão e justificar a escolha.",
         "C1": "Com registro adequado, reformular uma limitação técnica para um conselho diretor.",
         "C2": "Usar nuances e reformulação espontânea para reformular uma limitação técnica para um conselho diretor em dois registros."
-      }
+      },
+      "core": [
+        "Apresentar uma realização profissional e negociar a disponibilidade em Genebra.",
+        "Pouvez-vous me parler d'un projet dont vous êtes fier ?",
+        "Le poste est à quatre-vingts pour cent à Genève. Est-ce envisageable ?",
+        "Le deuxième entretien aura lieu mardi à onze heures en visioconférence."
+      ]
     },
     {
       "id": "software",
@@ -289,13 +310,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear impacto e prazo com apoio visual.",
         "A2": "Pedir e confirmar impacto e prazo em frases curtas.",
         "B1": "Sem roteiro, explicar o plano de reversão.",
         "B2": "Comparar duas maneiras de explicar o plano de reversão e justificar a escolha.",
         "C1": "Com registro adequado, moderar um desacordo sobre riscos e responsabilidade.",
         "C2": "Usar nuances e reformulação espontânea para moderar um desacordo sobre riscos e responsabilidade em dois registros."
-      }
+      },
+      "core": [
+        "Explicar à equipe uma regressão, o impacto e a previsão de correção.",
+        "Où en est la mise en production ?",
+        "Le client veut une estimation avant midi. Que lui répond-on ?",
+        "Depuis la dernière mise à jour, les commandes restent en attente."
+      ]
     },
     {
       "id": "mercado",
@@ -361,13 +389,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear quantidade e total com apoio visual.",
         "A2": "Pedir e confirmar quantidade e total em frases curtas.",
         "B1": "Sem roteiro, corrigir uma diferença no troco.",
         "B2": "Comparar duas maneiras de corrigir uma diferença no troco e justificar a escolha.",
         "C1": "Com registro adequado, argumentar sobre uma promoção confusa sem acusar o caixa.",
         "C2": "Usar nuances e reformulação espontânea para argumentar sobre uma promoção confusa sem acusar o caixa em dois registros."
-      }
+      },
+      "core": [
+        "Pedir quantidades e conferir um preço no mercado de Genebra.",
+        "Bonjour, il vous en faut combien ?",
+        "Il ne reste que des barquettes de cinq cents grammes.",
+        "Ça fait septante francs et nonante centimes en tout."
+      ]
     },
     {
       "id": "restaurante",
@@ -435,13 +470,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear refeição e horário com apoio visual.",
         "A2": "Pedir e confirmar refeição e horário em frases curtas.",
         "B1": "Sem roteiro, pedir substituição de um ingrediente.",
         "B2": "Comparar duas maneiras de pedir substituição de um ingrediente e justificar a escolha.",
         "C1": "Com registro adequado, mediar preferências alimentares conflitantes.",
         "C2": "Usar nuances e reformulação espontânea para mediar preferências alimentares conflitantes em dois registros."
-      }
+      },
+      "core": [
+        "Reservar uma mesa em Lausanne e perguntar sobre o prato do dia.",
+        "C'est pour le dîner ou pour le souper ?",
+        "Nous n'avons plus de place en terrasse. La salle vous convient ?",
+        "Le plat du jour coûte vingt-trois francs, boisson non comprise."
+      ]
     },
     {
       "id": "academia",
@@ -507,13 +549,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear horário e modalidade com apoio visual.",
         "A2": "Pedir e confirmar horário e modalidade em frases curtas.",
         "B1": "Sem roteiro, justificar uma pausa no plano.",
         "B2": "Comparar duas maneiras de justificar uma pausa no plano e justificar a escolha.",
         "C1": "Com registro adequado, esclarecer os limites da renovação automática.",
         "C2": "Usar nuances e reformulação espontânea para esclarecer os limites da renovação automática em dois registros."
-      }
+      },
+      "core": [
+        "Pedir uma aula experimental e conciliar o treino com o trabalho.",
+        "Vous aimeriez essayer quel cours ?",
+        "Le cours du soir est complet. Je vous inscris sur liste d'attente ?",
+        "La séance d'essai commence à dix-huit heures et demie au premier étage."
+      ]
     },
     {
       "id": "vlog",
@@ -581,13 +630,20 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear local e assunto com apoio visual.",
         "A2": "Pedir e confirmar local e assunto em frases curtas.",
         "B1": "Sem roteiro, explicar uma falha da câmera.",
         "B2": "Comparar duas maneiras de explicar uma falha da câmera e justificar a escolha.",
         "C1": "Com registro adequado, distinguir ironia, publicidade e crítica independente.",
         "C2": "Usar nuances e reformulação espontânea para distinguir ironia, publicidade e crítica independente em dois registros."
-      }
+      },
+      "core": [
+        "Gravar uma abertura de vlog sobre um passeio às margens do Léman.",
+        "Tu nous emmènes où aujourd'hui ?",
+        "Il se met à pleuvoir. Annonce un changement de programme.",
+        "On se retrouve à Ouchy, juste à côté du débarcadère."
+      ]
     },
     {
       "id": "amigos",
@@ -653,21 +709,1029 @@
         "Adaptou a fala ao interlocutor sem perder a informação"
       ],
       "levels": {
+        "Pré-A1": "Reconhecer uma palavra-chave ou apontar uma opção com apoio visual.",
         "A1": "Nomear atividade e hora com apoio visual.",
         "A2": "Pedir e confirmar atividade e hora em frases curtas.",
         "B1": "Sem roteiro, reagendar a partida em grupo.",
         "B2": "Comparar duas maneiras de reagendar a partida em grupo e justificar a escolha.",
         "C1": "Com registro adequado, adaptar humor e implícitos ao receber uma pessoa nova.",
         "C2": "Usar nuances e reformulação espontânea para adaptar humor e implícitos ao receber uma pessoa nova em dois registros."
-      }
+      },
+      "core": [
+        "Combinar um encontro informal depois do trabalho em Genebra.",
+        "Ça te dit d'aller boire un verre après le boulot ?",
+        "J'ai raté mon tram. On décale d'un quart d'heure ?",
+        "On se retrouve devant la gare à dix-neuf heures moins le quart."
+      ]
+    },
+    {
+      "id": "trabalho",
+      "name": "Primeiro dia na Suíça",
+      "topic": "Fribourg",
+      "description": "Primeiro dia na Suíça · Fribourg. Confirmar jornada, tarefas e horários com a equipe.",
+      "goal": "Confirmar jornada, tarefas e horários com a equipe.",
+      "vocabulary": {
+        "le contrat": "contrato",
+        "le taux d’activité": "percentual da jornada",
+        "la pause": "intervalo"
+      },
+      "swiss": [
+        "huitante pour cent"
+      ],
+      "opening": "À quelle heure commencez-vous ?",
+      "twist": "Votre badge ne fonctionne pas.",
+      "questions": [
+        "À quelle heure commencez-vous ?",
+        "Vous pouvez changer de bureau ?"
+      ],
+      "dialogues": [
+        [
+          "À quelle heure commencez-vous ?",
+          "À huit heures, sauf le mercredi."
+        ],
+        [
+          "Vous pouvez changer de bureau ?",
+          "J’ai besoin d’un écran supplémentaire."
+        ]
+      ],
+      "twists": [
+        "Votre badge ne fonctionne pas.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le mercredi, la réception ouvre à neuf heures.",
+          "question": "Quel jour ouvre-t-elle plus tard ?",
+          "answer": "Mercredi."
+        },
+        {
+          "text": "Le vendredi, vous travaillez à distance.",
+          "question": "Où travaillez-vous vendredi ?",
+          "answer": "À distance."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "travail",
+          "task": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante."
+        },
+        {
+          "reference": "travail",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre trabalho híbrido",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue negociar uma exceção contratual"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre trabalho híbrido",
+        "A1": "Nomear dois elementos e responder brevemente sobre trabalho híbrido",
+        "A2": "Fazer uma pergunta de confirmação sobre trabalho híbrido",
+        "B1": "Relatar e resolver o imprevisto — Votre badge ne fonctionne pas.",
+        "B2": "Comparar soluções e justificar a escolha sobre trabalho híbrido",
+        "C1": "Com registro profissional ou informal adequado, negociar uma exceção contratual",
+        "C2": "Usar nuances para negociar uma exceção contratual e reformular para outro interlocutor."
+      },
+      "core": [
+        "Confirmar jornada, tarefas e horários com a equipe.",
+        "À quelle heure commencez-vous ?",
+        "Votre badge ne fonctionne pas.",
+        "Le mercredi, la réception ouvre à neuf heures."
+      ]
+    },
+    {
+      "id": "reuniao",
+      "name": "Reunião de projeto",
+      "topic": "Lausanne",
+      "description": "Reunião de projeto · Lausanne. Priorizar entregas e fechar a ata.",
+      "goal": "Priorizar entregas e fechar a ata.",
+      "vocabulary": {
+        "le délai": "prazo",
+        "le compte rendu": "ata",
+        "la décision": "decisão"
+      },
+      "swiss": [
+        "ça joue pour jeudi ?"
+      ],
+      "opening": "Quel point faut-il traiter en premier ?",
+      "twist": "La responsable est absente.",
+      "questions": [
+        "Quel point faut-il traiter en premier ?",
+        "Qui envoie le compte rendu ?"
+      ],
+      "dialogues": [
+        [
+          "Quel point faut-il traiter en premier ?",
+          "Le délai de livraison."
+        ],
+        [
+          "Qui envoie le compte rendu ?",
+          "Je m’en charge cet après-midi."
+        ]
+      ],
+      "twists": [
+        "La responsable est absente.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "La réunion est avancée de quinze minutes.",
+          "question": "De combien de minutes ?",
+          "answer": "Quinze."
+        },
+        {
+          "text": "La validation aura lieu après le dîner.",
+          "question": "Quand valide-t-on le projet ?",
+          "answer": "Après le repas de midi."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "réunion",
+          "task": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante."
+        },
+        {
+          "reference": "réunion",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre prazos do projeto",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue mediar prioridades incompatíveis"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre prazos do projeto",
+        "A1": "Nomear dois elementos e responder brevemente sobre prazos do projeto",
+        "A2": "Fazer uma pergunta de confirmação sobre prazos do projeto",
+        "B1": "Relatar e resolver o imprevisto — La responsable est absente.",
+        "B2": "Comparar soluções e justificar a escolha sobre prazos do projeto",
+        "C1": "Com registro profissional ou informal adequado, mediar prioridades incompatíveis",
+        "C2": "Usar nuances para mediar prioridades incompatíveis e reformular para outro interlocutor."
+      },
+      "core": [
+        "Priorizar entregas e fechar a ata.",
+        "Quel point faut-il traiter en premier ?",
+        "La responsable est absente.",
+        "La réunion est avancée de quinze minutes."
+      ]
+    },
+    {
+      "id": "atendimento",
+      "name": "Atendimento técnico",
+      "topic": "Neuchâtel",
+      "description": "Atendimento técnico · Neuchâtel. Entender uma reclamação e propor uma solução.",
+      "goal": "Entender uma reclamação e propor uma solução.",
+      "vocabulary": {
+        "la panne": "pane",
+        "la garantie": "garantia",
+        "le remboursement": "reembolso"
+      },
+      "swiss": [
+        "nonante jours de garantie"
+      ],
+      "opening": "Qu’est-ce qui ne marche plus ?",
+      "twist": "La garantie a expiré.",
+      "questions": [
+        "Qu’est-ce qui ne marche plus ?",
+        "Avez-vous gardé le reçu ?"
+      ],
+      "dialogues": [
+        [
+          "Qu’est-ce qui ne marche plus ?",
+          "L’écran reste noir."
+        ],
+        [
+          "Avez-vous gardé le reçu ?",
+          "Oui, je l’ai sur mon téléphone."
+        ]
+      ],
+      "twists": [
+        "La garantie a expiré.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le magasin ferme à dix-huit heures.",
+          "question": "À quelle heure ferme-t-il ?",
+          "answer": "À dix-huit heures."
+        },
+        {
+          "text": "L’échange est possible dès lundi.",
+          "question": "À partir de quand ?",
+          "answer": "Lundi."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "une erreur",
+          "task": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa."
+        },
+        {
+          "reference": "une erreur",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre garantia do produto",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue desarmar uma reclamação com empatia"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre garantia do produto",
+        "A1": "Nomear dois elementos e responder brevemente sobre garantia do produto",
+        "A2": "Fazer uma pergunta de confirmação sobre garantia do produto",
+        "B1": "Relatar e resolver o imprevisto — La garantie a expiré.",
+        "B2": "Comparar soluções e justificar a escolha sobre garantia do produto",
+        "C1": "Com registro profissional ou informal adequado, desarmar uma reclamação com empatia",
+        "C2": "Usar nuances para desarmar uma reclamação com empatia e reformular para outro interlocutor."
+      },
+      "core": [
+        "Entender uma reclamação e propor uma solução.",
+        "Qu’est-ce qui ne marche plus ?",
+        "La garantie a expiré.",
+        "Le magasin ferme à dix-huit heures."
+      ]
+    },
+    {
+      "id": "networking",
+      "name": "Encontro profissional",
+      "topic": "Genève",
+      "description": "Encontro profissional · Genève. Apresentar um produto e combinar um contato futuro.",
+      "goal": "Apresentar um produto e combinar um contato futuro.",
+      "vocabulary": {
+        "un contact": "contato",
+        "une rencontre": "encontro",
+        "une carte de visite": "cartão de visita"
+      },
+      "swiss": [
+        "volontiers"
+      ],
+      "opening": "Dans quel domaine travaillez-vous ?",
+      "twist": "Il ne reste qu’une minute avant la conférence.",
+      "questions": [
+        "Dans quel domaine travaillez-vous ?",
+        "On se retrouve au café ?"
+      ],
+      "dialogues": [
+        [
+          "Dans quel domaine travaillez-vous ?",
+          "Je développe des applications."
+        ],
+        [
+          "On se retrouve au café ?",
+          "Avec plaisir, après la conférence."
+        ]
+      ],
+      "twists": [
+        "Il ne reste qu’une minute avant la conférence.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le prochain atelier se tient salle sept.",
+          "question": "Dans quelle salle ?",
+          "answer": "La sept."
+        },
+        {
+          "text": "On se rappelle demain à midi.",
+          "question": "Quand faut-il rappeler ?",
+          "answer": "Demain à midi."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "une idée",
+          "task": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa."
+        },
+        {
+          "reference": "une idée",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre rede de contatos",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue adaptar um convite a dois registros"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre rede de contatos",
+        "A1": "Nomear dois elementos e responder brevemente sobre rede de contatos",
+        "A2": "Fazer uma pergunta de confirmação sobre rede de contatos",
+        "B1": "Relatar e resolver o imprevisto — Il ne reste qu’une minute avant la conférence.",
+        "B2": "Comparar soluções e justificar a escolha sobre rede de contatos",
+        "C1": "Com registro profissional ou informal adequado, adaptar um convite a dois registros",
+        "C2": "Usar nuances para adaptar um convite a dois registros e reformular para outro interlocutor."
+      },
+      "core": [
+        "Apresentar um produto e combinar um contato futuro.",
+        "Dans quel domaine travaillez-vous ?",
+        "Il ne reste qu’une minute avant la conférence.",
+        "Le prochain atelier se tient salle sept."
+      ]
+    },
+    {
+      "id": "negociacao",
+      "name": "Negociação comercial",
+      "topic": "Valais",
+      "description": "Negociação comercial · Valais. Negociar preço e condições de pagamento.",
+      "goal": "Negociar preço e condições de pagamento.",
+      "vocabulary": {
+        "le devis": "orçamento",
+        "le rabais": "desconto",
+        "un acompte": "entrada"
+      },
+      "swiss": [
+        "huitante francs"
+      ],
+      "opening": "Quel est votre budget ?",
+      "twist": "Le prix ne comprend pas les déplacements.",
+      "questions": [
+        "Quel est votre budget ?",
+        "Pourquoi ce tarif ?"
+      ],
+      "dialogues": [
+        [
+          "Quel est votre budget ?",
+          "Mille francs pour cette phase."
+        ],
+        [
+          "Pourquoi ce tarif ?",
+          "Il inclut deux révisions."
+        ]
+      ],
+      "twists": [
+        "Le prix ne comprend pas les déplacements.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "L’acompte représente trente pour cent du total.",
+          "question": "Quelle part paie-t-on au départ ?",
+          "answer": "Trente pour cent."
+        },
+        {
+          "text": "La facture est payable sous trente jours.",
+          "question": "Quel est le délai ?",
+          "answer": "Trente jours."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "le prix",
+          "task": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante."
+        },
+        {
+          "reference": "le prix",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre proposta de preço",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue formular uma contraproposta sem ultimato"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre proposta de preço",
+        "A1": "Nomear dois elementos e responder brevemente sobre proposta de preço",
+        "A2": "Fazer uma pergunta de confirmação sobre proposta de preço",
+        "B1": "Relatar e resolver o imprevisto — Le prix ne comprend pas les déplacements.",
+        "B2": "Comparar soluções e justificar a escolha sobre proposta de preço",
+        "C1": "Com registro profissional ou informal adequado, formular uma contraproposta sem ultimato",
+        "C2": "Usar nuances para formular uma contraproposta sem ultimato e reformular para outro interlocutor."
+      },
+      "core": [
+        "Negociar preço e condições de pagamento.",
+        "Quel est votre budget ?",
+        "Le prix ne comprend pas les déplacements.",
+        "L’acompte représente trente pour cent du total."
+      ]
+    },
+    {
+      "id": "patrocinio",
+      "name": "Parceria com patrocinador",
+      "topic": "Vaud",
+      "description": "Parceria com patrocinador · Vaud. Definir escopo e limites de uma campanha.",
+      "goal": "Definir escopo e limites de uma campanha.",
+      "vocabulary": {
+        "un partenariat": "parceria",
+        "la diffusion": "veiculação",
+        "les droits": "direitos"
+      },
+      "swiss": [
+        "ça joue comme ça ?"
+      ],
+      "opening": "Combien de vidéos proposez-vous ?",
+      "twist": "La marque demande une exclusivité.",
+      "questions": [
+        "Combien de vidéos proposez-vous ?",
+        "Qui garde les droits ?"
+      ],
+      "dialogues": [
+        [
+          "Combien de vidéos proposez-vous ?",
+          "Deux vidéos avec un lien."
+        ],
+        [
+          "Qui garde les droits ?",
+          "Je garde les droits sur les images."
+        ]
+      ],
+      "twists": [
+        "La marque demande une exclusivité.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "La campagne commence le premier mars.",
+          "question": "Quand commence-t-elle ?",
+          "answer": "Le premier mars."
+        },
+        {
+          "text": "Le contrat prévoit deux publications.",
+          "question": "Combien de publications ?",
+          "answer": "Deux."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "un projet",
+          "task": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante."
+        },
+        {
+          "reference": "un projet",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre direitos de uso",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue defender a independência editorial"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre direitos de uso",
+        "A1": "Nomear dois elementos e responder brevemente sobre direitos de uso",
+        "A2": "Fazer uma pergunta de confirmação sobre direitos de uso",
+        "B1": "Relatar e resolver o imprevisto — La marque demande une exclusivité.",
+        "B2": "Comparar soluções e justificar a escolha sobre direitos de uso",
+        "C1": "Com registro profissional ou informal adequado, defender a independência editorial",
+        "C2": "Usar nuances para defender a independência editorial e reformular para outro interlocutor."
+      },
+      "core": [
+        "Definir escopo e limites de uma campanha.",
+        "Combien de vidéos proposez-vous ?",
+        "La marque demande une exclusivité.",
+        "La campagne commence le premier mars."
+      ]
+    },
+    {
+      "id": "ia",
+      "name": "Inteligência artificial",
+      "topic": "Genève",
+      "description": "Inteligência artificial · Genève. Explicar benefícios, incertezas e riscos de um modelo.",
+      "goal": "Explicar benefícios, incertezas e riscos de um modelo.",
+      "vocabulary": {
+        "les données": "dados",
+        "un biais": "viés",
+        "la fiabilité": "confiabilidade"
+      },
+      "swiss": [
+        "quatre-vingts exemples"
+      ],
+      "opening": "À quoi sert ce modèle ?",
+      "twist": "Le résultat contredit le dossier.",
+      "questions": [
+        "À quoi sert ce modèle ?",
+        "Comment protégez-vous les données ?"
+      ],
+      "dialogues": [
+        [
+          "À quoi sert ce modèle ?",
+          "Il classe les demandes."
+        ],
+        [
+          "Comment protégez-vous les données ?",
+          "Nous les anonymisons avant chaque essai."
+        ]
+      ],
+      "twists": [
+        "Le résultat contredit le dossier.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Seul un humain peut valider la décision.",
+          "question": "Qui peut valider ?",
+          "answer": "Un humain."
+        },
+        {
+          "text": "Les exemples proviennent de trois cantons.",
+          "question": "De combien de cantons ?",
+          "answer": "Trois."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "les enfants",
+          "task": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa."
+        },
+        {
+          "reference": "les enfants",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre dados de treinamento",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue explicar limites sem prometer precisão"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre dados de treinamento",
+        "A1": "Nomear dois elementos e responder brevemente sobre dados de treinamento",
+        "A2": "Fazer uma pergunta de confirmação sobre dados de treinamento",
+        "B1": "Relatar e resolver o imprevisto — Le résultat contredit le dossier.",
+        "B2": "Comparar soluções e justificar a escolha sobre dados de treinamento",
+        "C1": "Com registro profissional ou informal adequado, explicar limites sem prometer precisão",
+        "C2": "Usar nuances para explicar limites sem prometer precisão e reformular para outro interlocutor."
+      },
+      "core": [
+        "Explicar benefícios, incertezas e riscos de um modelo.",
+        "À quoi sert ce modèle ?",
+        "Le résultat contredit le dossier.",
+        "Seul un humain peut valider la décision."
+      ]
+    },
+    {
+      "id": "aplicativo",
+      "name": "Demonstração de aplicativo",
+      "topic": "Lausanne",
+      "description": "Demonstração de aplicativo · Lausanne. Conduzir uma demonstração de produto.",
+      "goal": "Conduzir uma demonstração de produto.",
+      "vocabulary": {
+        "le bouton": "botão",
+        "le compte": "conta",
+        "un essai": "teste"
+      },
+      "swiss": [
+        "un natel"
+      ],
+      "opening": "Comment créer un compte ?",
+      "twist": "La connexion est coupée.",
+      "questions": [
+        "Comment créer un compte ?",
+        "Est-ce compatible avec mon téléphone ?"
+      ],
+      "dialogues": [
+        [
+          "Comment créer un compte ?",
+          "Appuyez sur ce bouton."
+        ],
+        [
+          "Est-ce compatible avec mon téléphone ?",
+          "Oui, même hors ligne."
+        ]
+      ],
+      "twists": [
+        "La connexion est coupée.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "La version gratuite dure sept jours.",
+          "question": "Combien de jours ?",
+          "answer": "Sept."
+        },
+        {
+          "text": "La mise à jour est prévue mardi.",
+          "question": "Pour quel jour ?",
+          "answer": "Mardi."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "des applications",
+          "task": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa."
+        },
+        {
+          "reference": "des applications",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre funções do app",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue improvisar uma demonstração acessível"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre funções do app",
+        "A1": "Nomear dois elementos e responder brevemente sobre funções do app",
+        "A2": "Fazer uma pergunta de confirmação sobre funções do app",
+        "B1": "Relatar e resolver o imprevisto — La connexion est coupée.",
+        "B2": "Comparar soluções e justificar a escolha sobre funções do app",
+        "C1": "Com registro profissional ou informal adequado, improvisar uma demonstração acessível",
+        "C2": "Usar nuances para improvisar uma demonstração acessível e reformular para outro interlocutor."
+      },
+      "core": [
+        "Conduzir uma demonstração de produto.",
+        "Comment créer un compte ?",
+        "La connexion est coupée.",
+        "La version gratuite dure sept jours."
+      ]
+    },
+    {
+      "id": "conteudo",
+      "name": "Criação de conteúdo",
+      "topic": "Neuchâtel",
+      "description": "Criação de conteúdo · Neuchâtel. Definir pauta e organizar uma gravação.",
+      "goal": "Definir pauta e organizar uma gravação.",
+      "vocabulary": {
+        "le montage": "edição",
+        "la prise": "tomada",
+        "la miniature": "miniatura"
+      },
+      "swiss": [
+        "le souper"
+      ],
+      "opening": "Quel sera le titre ?",
+      "twist": "La première prise est floue.",
+      "questions": [
+        "Quel sera le titre ?",
+        "Pourquoi ce cadrage ?"
+      ],
+      "dialogues": [
+        [
+          "Quel sera le titre ?",
+          "Un jour au bord du lac."
+        ],
+        [
+          "Pourquoi ce cadrage ?",
+          "Pour montrer le lac derrière moi."
+        ]
+      ],
+      "twists": [
+        "La première prise est floue.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le tournage aura lieu mercredi matin.",
+          "question": "Quel matin ?",
+          "answer": "Mercredi."
+        },
+        {
+          "text": "Le montage doit être prêt avant le souper.",
+          "question": "Avant quel repas ?",
+          "answer": "Le repas du soir."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "le code",
+          "task": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível."
+        },
+        {
+          "reference": "le code",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre roteiro do vídeo",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue argumentar sobre tom e credibilidade"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre roteiro do vídeo",
+        "A1": "Nomear dois elementos e responder brevemente sobre roteiro do vídeo",
+        "A2": "Fazer uma pergunta de confirmação sobre roteiro do vídeo",
+        "B1": "Relatar e resolver o imprevisto — La première prise est floue.",
+        "B2": "Comparar soluções e justificar a escolha sobre roteiro do vídeo",
+        "C1": "Com registro profissional ou informal adequado, argumentar sobre tom e credibilidade",
+        "C2": "Usar nuances para argumentar sobre tom e credibilidade e reformular para outro interlocutor."
+      },
+      "core": [
+        "Definir pauta e organizar uma gravação.",
+        "Quel sera le titre ?",
+        "La première prise est floue.",
+        "Le tournage aura lieu mercredi matin."
+      ]
+    },
+    {
+      "id": "streaming",
+      "name": "Transmissão ao vivo",
+      "topic": "Fribourg",
+      "description": "Transmissão ao vivo · Fribourg. Orientar o público durante uma transmissão.",
+      "goal": "Orientar o público durante uma transmissão.",
+      "vocabulary": {
+        "le direct": "transmissão ao vivo",
+        "le son": "som",
+        "le décalage": "atraso"
+      },
+      "swiss": [
+        "ça joue chez vous ?"
+      ],
+      "opening": "Vous m’entendez bien ?",
+      "twist": "Le micro coupe toutes les minutes.",
+      "questions": [
+        "Vous m’entendez bien ?",
+        "On répond aux questions ?"
+      ],
+      "dialogues": [
+        [
+          "Vous m’entendez bien ?",
+          "Oui, mais l’image est figée."
+        ],
+        [
+          "On répond aux questions ?",
+          "Oui, par ordre d’arrivée."
+        ]
+      ],
+      "twists": [
+        "Le micro coupe toutes les minutes.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le direct reprend dans cinq minutes.",
+          "question": "Dans combien de temps ?",
+          "answer": "Cinq minutes."
+        },
+        {
+          "text": "Les questions arrivent après la pause.",
+          "question": "À quel moment ?",
+          "answer": "Après la pause."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "vous êtes là",
+          "task": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única."
+        },
+        {
+          "reference": "vous êtes là",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre qualidade do som",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue moderar perguntas difíceis ao vivo"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre qualidade do som",
+        "A1": "Nomear dois elementos e responder brevemente sobre qualidade do som",
+        "A2": "Fazer uma pergunta de confirmação sobre qualidade do som",
+        "B1": "Relatar e resolver o imprevisto — Le micro coupe toutes les minutes.",
+        "B2": "Comparar soluções e justificar a escolha sobre qualidade do som",
+        "C1": "Com registro profissional ou informal adequado, moderar perguntas difíceis ao vivo",
+        "C2": "Usar nuances para moderar perguntas difíceis ao vivo e reformular para outro interlocutor."
+      },
+      "core": [
+        "Orientar o público durante uma transmissão.",
+        "Vous m’entendez bien ?",
+        "Le micro coupe toutes les minutes.",
+        "Le direct reprend dans cinq minutes."
+      ]
+    },
+    {
+      "id": "gaming",
+      "name": "Partida entre amigos",
+      "topic": "Valais",
+      "description": "Partida entre amigos · Valais. Combinar horários e colaborar em CS2 ou Fortnite.",
+      "goal": "Combinar horários e colaborar em CS2 ou Fortnite.",
+      "vocabulary": {
+        "une partie": "partida",
+        "une équipe": "equipe",
+        "une manche": "rodada"
+      },
+      "swiss": [
+        "ça joue ce soir ?"
+      ],
+      "opening": "Vous jouez à quoi ce soir ?",
+      "twist": "Un ami doit partir plus tôt.",
+      "questions": [
+        "Vous jouez à quoi ce soir ?",
+        "Qui invite le groupe ?"
+      ],
+      "dialogues": [
+        [
+          "Vous jouez à quoi ce soir ?",
+          "On hésite entre CS2 et Fortnite."
+        ],
+        [
+          "Qui invite le groupe ?",
+          "Je peux envoyer le lien."
+        ]
+      ],
+      "twists": [
+        "Un ami doit partir plus tôt.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "La partie commence à vingt heures.",
+          "question": "À quelle heure ?",
+          "answer": "Vingt heures."
+        },
+        {
+          "text": "On attend encore deux personnes.",
+          "question": "Combien de personnes ?",
+          "answer": "Deux."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "notre équipe",
+          "task": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa."
+        },
+        {
+          "reference": "notre équipe",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre horário da partida",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue resolver um desentendimento com humor"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre horário da partida",
+        "A1": "Nomear dois elementos e responder brevemente sobre horário da partida",
+        "A2": "Fazer uma pergunta de confirmação sobre horário da partida",
+        "B1": "Relatar e resolver o imprevisto — Un ami doit partir plus tôt.",
+        "B2": "Comparar soluções e justificar a escolha sobre horário da partida",
+        "C1": "Com registro profissional ou informal adequado, resolver um desentendimento com humor",
+        "C2": "Usar nuances para resolver um desentendimento com humor e reformular para outro interlocutor."
+      },
+      "core": [
+        "Combinar horários e colaborar em CS2 ou Fortnite.",
+        "Vous jouez à quoi ce soir ?",
+        "Un ami doit partir plus tôt.",
+        "La partie commence à vingt heures."
+      ]
+    },
+    {
+      "id": "commune",
+      "name": "Serviços municipais",
+      "topic": "Vaud",
+      "description": "Serviços municipais · Vaud. Anunciar a chegada e confirmar documentos.",
+      "goal": "Anunciar a chegada e confirmar documentos.",
+      "vocabulary": {
+        "la commune": "município",
+        "le guichet": "guichê",
+        "le justificatif": "comprovante"
+      },
+      "swiss": [
+        "le contrôle des habitants"
+      ],
+      "opening": "Vous venez annoncer votre arrivée ?",
+      "twist": "Il manque une attestation.",
+      "questions": [
+        "Vous venez annoncer votre arrivée ?",
+        "Avez-vous un rendez-vous ?"
+      ],
+      "dialogues": [
+        [
+          "Vous venez annoncer votre arrivée ?",
+          "Oui, voici mon bail."
+        ],
+        [
+          "Avez-vous un rendez-vous ?",
+          "Oui, au nom de David."
+        ]
+      ],
+      "twists": [
+        "Il manque une attestation.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le guichet quatre est fermé ce matin.",
+          "question": "Quel guichet est fermé ?",
+          "answer": "Le quatre."
+        },
+        {
+          "text": "La permanence du jeudi commence à treize heures.",
+          "question": "À quelle heure ?",
+          "answer": "Treize heures."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "une annonce",
+          "task": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa."
+        },
+        {
+          "reference": "une annonce",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre registro de residência",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue reformular uma exigência administrativa em linguagem simples"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre registro de residência",
+        "A1": "Nomear dois elementos e responder brevemente sobre registro de residência",
+        "A2": "Fazer uma pergunta de confirmação sobre registro de residência",
+        "B1": "Relatar e resolver o imprevisto — Il manque une attestation.",
+        "B2": "Comparar soluções e justificar a escolha sobre registro de residência",
+        "C1": "Com registro profissional ou informal adequado, reformular uma exigência administrativa em linguagem simples",
+        "C2": "Usar nuances para reformular uma exigência administrativa em linguagem simples e reformular para outro interlocutor."
+      },
+      "core": [
+        "Anunciar a chegada e confirmar documentos.",
+        "Vous venez annoncer votre arrivée ?",
+        "Il manque une attestation.",
+        "Le guichet quatre est fermé ce matin."
+      ]
+    },
+    {
+      "id": "rotina",
+      "name": "Rotina e compromissos",
+      "topic": "Genève",
+      "description": "Rotina e compromissos · Genève. Conciliar compromissos e compras do dia.",
+      "goal": "Conciliar compromissos e compras do dia.",
+      "vocabulary": {
+        "un rendez-vous": "compromisso",
+        "la lessive": "lavagem de roupa",
+        "un colis": "encomenda"
+      },
+      "swiss": [
+        "le déjeuner"
+      ],
+      "opening": "Quand passes-tu à la poste ?",
+      "twist": "Le colis est ailleurs.",
+      "questions": [
+        "Quand passes-tu à la poste ?",
+        "On se retrouve à quelle heure ?"
+      ],
+      "dialogues": [
+        [
+          "Quand passes-tu à la poste ?",
+          "Après le déjeuner."
+        ],
+        [
+          "On se retrouve à quelle heure ?",
+          "Vers sept heures et demie."
+        ]
+      ],
+      "twists": [
+        "Le colis est ailleurs.",
+        "Votre interlocuteur a mal compris. Reformulez sans répéter la même phrase."
+      ],
+      "listening": [
+        {
+          "text": "Le colis est disponible jusqu’à samedi.",
+          "question": "Jusqu’à quel jour ?",
+          "answer": "Samedi."
+        },
+        {
+          "text": "La buanderie est réservée jeudi soir.",
+          "question": "Quand est-elle réservée ?",
+          "answer": "Jeudi soir."
+        }
+      ],
+      "pronunciation": [
+        {
+          "reference": "samedi",
+          "task": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima."
+        },
+        {
+          "reference": "samedi",
+          "task": "Shadowing lento e depois no ritmo natural."
+        }
+      ],
+      "criteria": [
+        "Obtém uma confirmação sobre agenda do dia",
+        "Resolve o imprevisto sem roteiro",
+        "Consegue reorganizar a rotina preservando compromissos"
+      ],
+      "levels": {
+        "Pré-A1": "Reconhecer uma palavra ou um número com apoio visual sobre agenda do dia",
+        "A1": "Nomear dois elementos e responder brevemente sobre agenda do dia",
+        "A2": "Fazer uma pergunta de confirmação sobre agenda do dia",
+        "B1": "Relatar e resolver o imprevisto — Le colis est ailleurs.",
+        "B2": "Comparar soluções e justificar a escolha sobre agenda do dia",
+        "C1": "Com registro profissional ou informal adequado, reorganizar a rotina preservando compromissos",
+        "C2": "Usar nuances para reorganizar a rotina preservando compromissos e reformular para outro interlocutor."
+      },
+      "core": [
+        "Conciliar compromissos e compras do dia.",
+        "Quand passes-tu à la poste ?",
+        "Le colis est ailleurs.",
+        "Le colis est disponible jusqu’à samedi."
+      ]
     }
   ],
   "regions": {
-    "Genève": "Septante, quatre-vingts, nonante. Une régie gère notamment les locations.",
-    "Lausanne et Vaud": "Huitante é comum, também se entende quatre-vingts.",
-    "Fribourg": "Huitante é frequente na parte francófona, com variação local.",
-    "Valais": "Huitante é corrente em muitas localidades francófonas.",
-    "Neuchâtel": "Quatre-vingts é habitual. Septante e nonante também.",
+    "Genève": "Quatre-vingts é usual. Régie costuma designar a administradora imobiliária. Compare com agence immobilière na França.",
+    "Lausanne et Vaud": "Huitante é frequente. Na estação, peça um billet demi-tarif. Natel é um uso suíço para celular.",
+    "Fribourg": "Em francês, pratique huitante e referências bilíngues como Fribourg/Freiburg. Aceite também quatre-vingts.",
+    "Valais": "Huitante é comum em parte do cantão. Diferencie o Valais romand da região germanófona. Treine os nomes Sion/Sitten.",
+    "Neuchâtel": "Quatre-vingts predomina. Pratique septante e nonante, além do vocabulário de cantão e commune.",
     "France": "Na França metropolitana predominam soixante-dix, quatre-vingts e quatre-vingt-dix. Na Suíça romanda, déjeuner, dîner e souper costumam indicar manhã, meio-dia e noite. Na França são comuns petit déjeuner, déjeuner e dîner."
   },
   "interests": [

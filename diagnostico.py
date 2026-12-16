@@ -58,6 +58,12 @@ def integridade():
 
     for arquivo in (
         "AGENTS.md",
+        "fonetica.json",
+        "pedagogia.py",
+        "captura.py",
+        "dashboard.py",
+        "Dashboard.cmd",
+        "painel.html",
         "teacher_fr.json",
         "Instalar.cmd",
         "Atualizar.cmd",
@@ -79,7 +85,13 @@ def integridade():
         compile(arquivo.read_bytes(), str(arquivo), "exec")
     for arquivo in ("pyproject.toml", "uv.lock"):
         tomllib.loads((RAIZ / arquivo).read_text(encoding="utf-8"))
-    return f"{len(curso.perfil())} cenários e arquivos essenciais"
+    from faster_whisper.vad import get_vad_model
+
+    import pronuncia
+
+    garantir(len(pronuncia.REFERENCIAS) >= 100, "Biblioteca de IPA incompleta")
+    get_vad_model()
+    return f"{len(curso.perfil())} cenários, {len(pronuncia.REFERENCIAS)} referências, Silero VAD e arquivos essenciais"
 
 
 def especialista():
@@ -127,6 +139,10 @@ def mcp():
         {
             "ouvir",
             "falar",
+            "turno",
+            "exercicio",
+            "preferencias",
+            "relatorio",
             "planejar",
             "iniciar",
             "guardar_analise",

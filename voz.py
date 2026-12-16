@@ -18,6 +18,7 @@ from typing import Annotated, Any, Literal
 from filelock import FileLock
 from pydantic import Field
 
+import captura
 import pronuncia
 
 VOZES = {
@@ -30,6 +31,7 @@ Idioma = Literal["fr", "pt", "auto"]
 AUDIO = threading.Lock()
 MODELO = "base"
 PARAR = threading.Event()
+ULTIMO_SOM = 0.0
 REPETIR_EDGE_APOS = {}
 EM_USO = FileLock(str(Path(tempfile.gettempdir()) / "romandie-voz.lock"), timeout=0)
 CAPTURAS = OrderedDict()
@@ -152,49 +154,82 @@ def transcrever(amostras, taxa, idioma):
 
 def ouvir(
     idioma: Idioma = "fr",
-    segundos: Annotated[int, Field(ge=2, le=30)] = 8,
+    segundos: Annotated[int, Field(ge=2, le=60)] | None = None,
     referencia: Annotated[str, Field(min_length=1, max_length=180)] | None = None,
     evento: str | None = None,
+    tipo: captura.Tipo = "conversa",
+    autorizado: bool = False,
+    adaptativa: bool = True,
 ) -> dict[str, Any]:
-    """Somente em aula por voz autorizada. Capture uma resposta após o sinal, por 2 a 30 s."""
-    import sounddevice as sd
-
+    """Capture um turno autorizado. Só passe autorizado=true após consentimento de voz nesta sessão."""
+    if not autorizado:
+        raise ValueError("Peça autorização para voz antes de captar.")
+    limite = segundos if segundos is not None else captura.LIMITES[tipo]
+    if not 2 <= limite <= 60:
+        raise ValueError("Use 2 a 60 segundos.")
     with exclusivo():
-        if evento and ("ouvir", evento) in ULTIMOS:
-            return ULTIMOS["ouvir", evento]
-        modelo()  # Carregue antes de sinalizar.
+        return _ouvir(idioma, limite, referencia, evento, tipo, adaptativa)
+
+
+def _ouvir(idioma, limite, referencia, evento, tipo, adaptativa):
+    if evento and ("ouvir", evento) in ULTIMOS:
+        return ULTIMOS["ouvir", evento]
+    try:
+        import sounddevice as sd
+        from faster_whisper.vad import get_vad_model
+
+        modelo()
+        get_vad_model()
         taxa = int(sd.query_devices(kind="input")["default_samplerate"])
-        if PARAR.is_set():
+        # Half-duplex e margem para a cauda do alto-falante.
+        if PARAR.wait(max(0, ULTIMO_SOM + 0.28 - time.monotonic())):
             return {"interrompido": True}
         if os.name == "nt":
             import winsound
 
-            winsound.Beep(880, 150)
-        if PARAR.is_set():
+            winsound.Beep(880, 110)
+            if PARAR.wait(0.08):
+                return {"interrompido": True}
+        if adaptativa:
+            audio, fim = captura.gravar(
+                sd, taxa, tipo, limite, PARAR.is_set, normalizar
+            )
+        else:
+            audio = normalizar(
+                sd.rec(
+                    limite * taxa,
+                    samplerate=taxa,
+                    channels=1,
+                    dtype="float32",
+                    blocking=True,
+                ),
+                taxa,
+            )
+            fim = "fixo"
+        if PARAR.is_set() or fim == "cancelado":
             return {"interrompido": True}
-        dados = sd.rec(
-            segundos * taxa, samplerate=taxa, channels=1, dtype="float32", blocking=True
-        )
-        if PARAR.is_set():
-            return {"interrompido": True}
-        audio = normalizar(dados, taxa)
         resposta = transcrever(audio, 16000, idioma)
+        resposta.update(fim=fim, duracao_audio_s=round(len(audio) / 16000, 3))
+    except Exception as erro:
         if PARAR.is_set():
             return {"interrompido": True}
-        if (
-            referencia
-            and not resposta.get("comando")
-            and resposta.get("idioma") == "fr"
-        ):
-            analise = pronuncia.analisar(audio, referencia)
-            resposta["analise"] = analise
-            if "duracao_s" in analise:
-                chave = uuid.uuid4().hex
-                _guardar(CAPTURAS, chave, (pronuncia.chave(referencia), analise))
-                resposta["captura"] = chave
-        if evento:
-            _guardar(ULTIMOS, ("ouvir", evento), resposta)
-        return resposta
+        return {
+            "texto": "",
+            "aviso": f"Falha de voz ({type(erro).__name__}). Confira Diagnostico.cmd e continue por texto.",
+            "fim": "falha",
+        }
+    if PARAR.is_set():
+        return {"interrompido": True}
+    if referencia and not resposta.get("comando") and resposta.get("idioma") == "fr":
+        analise = pronuncia.analisar(audio, referencia)
+        resposta["analise"] = analise
+        if "duracao_s" in analise:
+            chave = uuid.uuid4().hex
+            _guardar(CAPTURAS, chave, (pronuncia.chave(referencia), analise))
+            resposta["captura"] = chave
+    if evento:
+        _guardar(ULTIMOS, ("ouvir", evento), resposta)
+    return resposta
 
 
 @lru_cache(maxsize=1)
@@ -298,14 +333,20 @@ def falar(
 ) -> dict[str, Any]:
     """Reproduza uma frase. Online envia o texto ao Edge. Offline usa Windows ou Piper pré-instalado."""
     with exclusivo():
-        if evento and ("falar", evento) in ULTIMOS:
-            return ULTIMOS["falar", evento]
-        resultado = _falar(texto, voz, devagar, online)
-        if PARAR.is_set():
-            return {"motor": "interrompido"}
-        if evento:
-            _guardar(ULTIMOS, ("falar", evento), resultado)
-        return resultado
+        return _reproduzir_frase(texto, voz, devagar, online, evento)
+
+
+def _reproduzir_frase(texto, voz, devagar, online, evento):
+    if evento and ("falar", evento) in ULTIMOS:
+        return ULTIMOS["falar", evento]
+    global ULTIMO_SOM
+    resultado = _falar(texto, voz, devagar, online)
+    ULTIMO_SOM = time.monotonic()
+    if PARAR.is_set():
+        return {"motor": "interrompido"}
+    if evento:
+        _guardar(ULTIMOS, ("falar", evento), resultado)
+    return resultado
 
 
 def _falar(texto, voz, devagar, online):
@@ -347,3 +388,37 @@ def _falar(texto, voz, devagar, online):
             "falha_piper": type(exc).__name__,
             "aviso": "Sem reprodução. Mostre o texto e suspenda a avaliação de escuta.",
         }
+
+
+def turno(
+    texto: Annotated[str, Field(min_length=1, max_length=450, pattern=r"\S")],
+    evento: Annotated[str, Field(min_length=1, pattern=r"\S")],
+    autorizado: bool = False,
+    voz: Voz = "Ariane",
+    idioma: Idioma = "fr",
+    tipo: captura.Tipo = "conversa",
+    devagar: bool = False,
+    online: bool = True,
+    referencia: Annotated[str, Field(min_length=1, max_length=180)] | None = None,
+    segundos: Annotated[int, Field(ge=2, le=60)] | None = None,
+) -> dict[str, Any]:
+    """Modo contínuo autorizado. Uma fala e uma resposta, sem escuta de fundo. Use um evento novo por troca."""
+    if not autorizado:
+        raise ValueError("É necessário consentimento para o turno de voz.")
+    limite = segundos if segundos is not None else captura.LIMITES[tipo]
+    if not 2 <= limite <= 60:
+        raise ValueError("Use 2 a 60 segundos.")
+    with exclusivo():
+        chave = ("turno", evento)
+        if chave in ULTIMOS:
+            return ULTIMOS[chave]
+        saida = _reproduzir_frase(texto, voz, devagar, online, evento)
+        resultado = {"saida": saida, "continuar": False}
+        if saida["motor"] not in ("interrompido", "texto") and not PARAR.is_set():
+            resposta = _ouvir(idioma, limite, referencia, evento, tipo, True)
+            resultado.update(resposta)
+            resultado["continuar"] = bool(resposta.get("texto")) and resposta.get(
+                "comando"
+            ) not in {"pausar", "texto", "encerrar"}
+        _guardar(ULTIMOS, chave, resultado)
+        return resultado

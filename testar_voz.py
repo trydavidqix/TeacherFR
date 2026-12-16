@@ -29,13 +29,17 @@ def main():
         "Após o sinal, diga « Bonjour, je voudrais un billet pour Lausanne, s’il vous plaît. »"
     )
     if (
-        input("Gravar 8 segundos em memória? Digite S para iniciar. ").strip().upper()
+        input("Gravar até 10 segundos em memória? Digite S para iniciar. ")
+        .strip()
+        .upper()
         == "S"
     ):
         try:
             print(
                 voz.ouvir(
-                    referencia="Bonjour, je voudrais un billet pour Lausanne, s’il vous plaît."
+                    autorizado=True,
+                    tipo="repeticao",
+                    referencia="Bonjour, je voudrais un billet pour Lausanne, s’il vous plaît.",
                 )
             )
         except Exception as erro:

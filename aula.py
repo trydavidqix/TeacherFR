@@ -11,6 +11,8 @@ FUNCOES = {
     f.__name__: f
     for f in (
         memoria.progresso,
+        memoria.preferencias,
+        memoria.relatorio,
         memoria.planejar,
         memoria.desempenho,
         memoria.iniciar,
@@ -41,9 +43,12 @@ def main():
             "total",
             "turno",
             "minutos",
+            "nota_fsrs",
         ):
             if campo in campos:
                 campos[campo] = int(campos[campo])
+        if "cenarios" in campos:
+            campos["cenarios"] = campos["cenarios"].split(",")
         resultado = validate_call(FUNCOES[args.acao])(**campos)
     except (ValueError, ValidationError) as erro:
         parser.error(str(erro))

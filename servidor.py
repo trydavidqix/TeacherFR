@@ -6,12 +6,15 @@ from functools import wraps
 from mcp.server.fastmcp import FastMCP
 
 import memoria
+import pronuncia
 import voz
 
 mcp = FastMCP("Romandie", log_level="WARNING")
 
 for funcao in (
     memoria.progresso,
+    memoria.preferencias,
+    memoria.relatorio,
     memoria.planejar,
     memoria.iniciar,
     memoria.marcar_etapa,
@@ -35,6 +38,7 @@ def em_thread(funcao):
 
 mcp.add_tool(em_thread(voz.ouvir))
 mcp.add_tool(em_thread(voz.falar))
+mcp.add_tool(em_thread(voz.turno))
 
 
 def guardar_analise(aula: int, captura: str) -> dict[str, object]:
@@ -50,8 +54,10 @@ def guardar_analise(aula: int, captura: str) -> dict[str, object]:
             raise ValueError("Captura inexistente ou expirada.")
         referencia, dados = voz.CAPTURAS[captura]
         ultima = db.execute(
-            "SELECT metricas FROM amostras WHERE referencia=? ORDER BY instante DESC LIMIT 1",
-            (referencia,),
+            """SELECT metricas,count(*) OVER() AS quantidade FROM amostras
+               WHERE referencia=? AND coalesce(json_extract(metricas,'$.protocolo'),'')=?
+               ORDER BY instante DESC,rowid DESC LIMIT 1""",
+            (referencia, dados.get("protocolo", "")),
         ).fetchone()
         db.execute(
             "INSERT INTO amostras VALUES(?,?,?,?,?)",
@@ -71,6 +77,7 @@ def guardar_analise(aula: int, captura: str) -> dict[str, object]:
                 "fracao_falada",
                 "contorno_final_semitons",
                 "fonemas_por_segundo",
+                "articulacao_fonemas_s",
             )
             if k in dados and k in antes
         }
@@ -82,11 +89,13 @@ def guardar_analise(aula: int, captura: str) -> dict[str, object]:
             {
                 "captura": captura,
                 "diferenca": diferenca,
+                "amostras_compativeis": ultima[1] + 1 if ultima else 1,
                 "anterior": antes.get("ipa_estimado"),
             },
         )
 
 
+mcp.add_tool(pronuncia.exercicio)
 mcp.add_tool(guardar_analise)
 mcp.add_tool(memoria.desempenho)
 mcp.add_tool(voz.interromper)

@@ -1,0 +1,1382 @@
+{
+  "tu": {
+    "ipa": [
+      "ty"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "tout": {
+    "ipa": [
+      "tu"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "la rue": {
+    "ipa": [
+      "la|ʁy"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "la roue": {
+    "ipa": [
+      "la|ʁu"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "un train": {
+    "ipa": [
+      "œ̃|tʁɛ̃",
+      "ɛ̃|tʁɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "bon pain": {
+    "ipa": [
+      "bɔ̃|pɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "les amis": {
+    "ipa": [
+      "lez|ami",
+      "le|zami"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "une erreur": {
+    "ipa": [
+      "yn|ɛʁœʁ"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "le sport": {
+    "ipa": [
+      "lə|spɔʁ"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "le lait": {
+    "ipa": [
+      "lə|lɛ",
+      "lə|le"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "le thé": {
+    "ipa": [
+      "lə|te"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "bonjour": {
+    "ipa": [
+      "bɔ̃ʒuʁ"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "vous avez": {
+    "ipa": [
+      "vuz|ave",
+      "vu|zave"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "bonjour je voudrais un billet pour lausanne s'il vous plaît": {
+    "ipa": [
+      "bɔ̃ʒuʁ|ʒə|vudʁɛ|œ̃|bijɛ|puʁ|lozan|sil|vu|plɛ",
+      "bɔ̃ʒuʁ|ʒə|vudʁɛz|œ̃|bijɛ|puʁ|lozan|sil|vu|plɛ"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "lu": {
+    "ipa": [
+      "ly"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "loup": {
+    "ipa": [
+      "lu"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "vu": {
+    "ipa": [
+      "vy"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "vous": {
+    "ipa": [
+      "vu"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "dessus": {
+    "ipa": [
+      "dəsy",
+      "dsy"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "dessous": {
+    "ipa": [
+      "dəsu",
+      "dsu"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "su": {
+    "ipa": [
+      "sy"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "sous": {
+    "ipa": [
+      "su"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "jus": {
+    "ipa": [
+      "ʒy"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "joue": {
+    "ipa": [
+      "ʒu"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "pur": {
+    "ipa": [
+      "pyʁ"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "pour": {
+    "ipa": [
+      "puʁ"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "du": {
+    "ipa": [
+      "dy"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "doux": {
+    "ipa": [
+      "du"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "lune": {
+    "ipa": [
+      "lyn"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "lourd": {
+    "ipa": [
+      "luʁ"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "une minute": {
+    "ipa": [
+      "yn|minyt"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "le bus": {
+    "ipa": [
+      "lə|bys"
+    ],
+    "som": "u/ou",
+    "dica": "Diga /i/ e arredonde os lábios para /y/. Recue a língua para /u/.",
+    "par": [
+      "tu",
+      "tout"
+    ]
+  },
+  "pain": {
+    "ipa": [
+      "pɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "pont": {
+    "ipa": [
+      "pɔ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "pan": {
+    "ipa": [
+      "pɑ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "sans": {
+    "ipa": [
+      "sɑ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "son": {
+    "ipa": [
+      "sɔ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "saint": {
+    "ipa": [
+      "sɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "vent": {
+    "ipa": [
+      "vɑ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "vin": {
+    "ipa": [
+      "vɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "vont": {
+    "ipa": [
+      "vɔ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "demain": {
+    "ipa": [
+      "dəmɛ̃",
+      "dmɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "le matin": {
+    "ipa": [
+      "lə|matɛ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "un bon café": {
+    "ipa": [
+      "œ̃|bɔ̃|kafe",
+      "ɛ̃|bɔ̃|kafe"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "un enfant": {
+    "ipa": [
+      "œ̃n|ɑ̃fɑ̃",
+      "ɛ̃n|ɑ̃fɑ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "le canton": {
+    "ipa": [
+      "lə|kɑ̃tɔ̃"
+    ],
+    "som": "nasais",
+    "dica": "Mantenha a ressonância nasal sem acrescentar uma consoante. Aceite as duas realizações de un.",
+    "par": [
+      "pain",
+      "pont"
+    ]
+  },
+  "rouge": {
+    "ipa": [
+      "ʁuʒ"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "gare": {
+    "ipa": [
+      "ɡaʁ"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "retour": {
+    "ipa": [
+      "ʁətuʁ"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "réunion": {
+    "ipa": [
+      "ʁeynjɔ̃"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "la régie": {
+    "ipa": [
+      "la|ʁeʒi"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "travail": {
+    "ipa": [
+      "tʁavaj"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "le prix": {
+    "ipa": [
+      "lə|pʁi"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "un projet": {
+    "ipa": [
+      "œ̃|pʁɔʒɛ",
+      "ɛ̃|pʁɔʒɛ"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "français": {
+    "ipa": [
+      "fʁɑ̃sɛ"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "merci": {
+    "ipa": [
+      "mɛʁsi"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "parler": {
+    "ipa": [
+      "paʁle"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "le rhône": {
+    "ipa": [
+      "lə|ʁon"
+    ],
+    "som": "r",
+    "dica": "Tente um R posterior com pouca tensão. Priorize inteligibilidade, sem exigir uma variante.",
+    "par": []
+  },
+  "été": {
+    "ipa": [
+      "ete"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "était": {
+    "ipa": [
+      "etɛ",
+      "ete"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "pré": {
+    "ipa": [
+      "pʁe"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "prêt": {
+    "ipa": [
+      "pʁɛ",
+      "pʁe"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "les": {
+    "ipa": [
+      "le",
+      "lɛ"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "lait": {
+    "ipa": [
+      "lɛ",
+      "le"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "épée": {
+    "ipa": [
+      "epe"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "épais": {
+    "ipa": [
+      "epɛ"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "café": {
+    "ipa": [
+      "kafe"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "près de la gare": {
+    "ipa": [
+      "pʁɛ|də|la|ɡaʁ"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "la clé": {
+    "ipa": [
+      "la|kle"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "le délai": {
+    "ipa": [
+      "lə|delɛ",
+      "lə|dele"
+    ],
+    "som": "é/è",
+    "dica": "Compare a abertura da mandíbula. A oposição entre as vogais pode variar por região.",
+    "par": [
+      "été",
+      "était"
+    ]
+  },
+  "les enfants": {
+    "ipa": [
+      "lez|ɑ̃fɑ̃",
+      "le|zɑ̃fɑ̃"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "deux amis": {
+    "ipa": [
+      "døz|ami",
+      "dø|zami"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "trois heures": {
+    "ipa": [
+      "tʁwaz|œʁ",
+      "tʁwa|zœʁ"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "un ami": {
+    "ipa": [
+      "œ̃n|ami",
+      "ɛ̃n|ami"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "mes idées": {
+    "ipa": [
+      "mez|ide",
+      "me|zide"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "nous avons": {
+    "ipa": [
+      "nuz|avɔ̃",
+      "nu|zavɔ̃"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "ils arrivent": {
+    "ipa": [
+      "ilz|aʁiv",
+      "il|zaʁiv"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "petit ami": {
+    "ipa": [
+      "pətit|ami",
+      "ptit|ami"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "en hiver": {
+    "ipa": [
+      "ɑ̃n|ivɛʁ",
+      "ɑ̃|nivɛʁ"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "des applications": {
+    "ipa": [
+      "dez|aplikasjɔ̃",
+      "de|zaplikasjɔ̃"
+    ],
+    "som": "liaison",
+    "dica": "Na fala ligada, escute a consoante entre as palavras. Não generalize para liaison facultativa.",
+    "par": []
+  },
+  "une idée": {
+    "ipa": [
+      "yn|ide"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "elle arrive": {
+    "ipa": [
+      "ɛl|aʁiv"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "avec elle": {
+    "ipa": [
+      "avɛk|ɛl"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "pour eux": {
+    "ipa": [
+      "puʁ|ø"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "il est là": {
+    "ipa": [
+      "il|ɛ|la"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "une amie": {
+    "ipa": [
+      "yn|ami"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "quatre heures": {
+    "ipa": [
+      "katʁ|œʁ"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "par ici": {
+    "ipa": [
+      "paʁ|isi"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "notre équipe": {
+    "ipa": [
+      "nɔtʁ|ekip"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "une annonce": {
+    "ipa": [
+      "yn|anɔ̃s"
+    ],
+    "som": "enchaînement",
+    "dica": "A consoante final já soa isoladamente. Ligue-a à vogal seguinte sem inserir pausa.",
+    "par": []
+  },
+  "petit": {
+    "ipa": [
+      "pəti",
+      "pti"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "petite": {
+    "ipa": [
+      "pətit",
+      "ptit"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "grand": {
+    "ipa": [
+      "ɡʁɑ̃"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "grande": {
+    "ipa": [
+      "ɡʁɑ̃d"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "prudent": {
+    "ipa": [
+      "pʁydɑ̃"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "prudente": {
+    "ipa": [
+      "pʁydɑ̃t"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "un billet": {
+    "ipa": [
+      "œ̃|bijɛ",
+      "ɛ̃|bijɛ"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "le temps": {
+    "ipa": [
+      "lə|tɑ̃"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "un lac": {
+    "ipa": [
+      "œ̃|lak",
+      "ɛ̃|lak"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "le code": {
+    "ipa": [
+      "lə|kɔd"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "le test": {
+    "ipa": [
+      "lə|tɛst"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "le train": {
+    "ipa": [
+      "lə|tʁɛ̃"
+    ],
+    "som": "finais",
+    "dica": "Repita sem acrescentar uma vogal depois da última consoante. Compare final muda e audível.",
+    "par": [
+      "petit",
+      "petite"
+    ]
+  },
+  "je viens": {
+    "ipa": [
+      "ʒə|vjɛ̃",
+      "ʒ|vjɛ̃"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "le petit": {
+    "ipa": [
+      "lə|pəti",
+      "lə|pti"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "samedi": {
+    "ipa": [
+      "samədi",
+      "samdi"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "maintenant": {
+    "ipa": [
+      "mɛ̃tənɑ̃",
+      "mɛ̃tnɑ̃"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "ce soir": {
+    "ipa": [
+      "sə|swaʁ",
+      "s|swaʁ"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "je regarde": {
+    "ipa": [
+      "ʒə|ʁəɡaʁd",
+      "ʒə|ʁɡaʁd"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "la semaine": {
+    "ipa": [
+      "la|səmɛn",
+      "la|smɛn"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "à demain": {
+    "ipa": [
+      "a|dəmɛ̃",
+      "a|dmɛ̃"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "le matin à huit heures": {
+    "ipa": [
+      "lə|matɛ̃|a|ɥit|œʁ"
+    ],
+    "som": "schwa",
+    "dica": "Repita em fala cuidada e depois natural. A conservação do schwa pode ser legítima.",
+    "par": []
+  },
+  "à genève": {
+    "ipa": [
+      "a|ʒənɛv",
+      "a|ʒnɛv"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "à lausanne": {
+    "ipa": [
+      "a|lozan"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "à fribourg": {
+    "ipa": [
+      "a|fʁibuʁ"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "en valais": {
+    "ipa": [
+      "ɑ̃|valɛ"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "à neuchâtel": {
+    "ipa": [
+      "a|nøʃatɛl",
+      "a|nœʃatɛl"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "le canton de vaud": {
+    "ipa": [
+      "lə|kɑ̃tɔ̃|də|vo"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "septante": {
+    "ipa": [
+      "sɛptɑ̃t"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "huitante": {
+    "ipa": [
+      "ɥitɑ̃t"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "quatre vingts": {
+    "ipa": [
+      "katʁəvɛ̃",
+      "katʁə|vɛ̃",
+      "katʁvɛ̃"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "nonante": {
+    "ipa": [
+      "nɔnɑ̃t"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "le souper": {
+    "ipa": [
+      "lə|supe"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "le dîner": {
+    "ipa": [
+      "lə|dine"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "le déjeuner": {
+    "ipa": [
+      "lə|deʒøne",
+      "lə|deʒœne"
+    ],
+    "som": "ritmo",
+    "dica": "Faça shadowing de um grupo de sentido por vez. Preserve a sílaba final audível.",
+    "par": []
+  },
+  "ça joue": {
+    "ipa": [
+      "sa|ʒu"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "tu viens": {
+    "ipa": [
+      "ty|vjɛ̃"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "c'est bon": {
+    "ipa": [
+      "sɛ|bɔ̃"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "on y va": {
+    "ipa": [
+      "ɔ̃|ni|va",
+      "ɔ̃n|i|va"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "tout va bien": {
+    "ipa": [
+      "tu|va|bjɛ̃"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "vous êtes là": {
+    "ipa": [
+      "vuz|ɛt|la",
+      "vu|zɛt|la"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "ça va": {
+    "ipa": [
+      "sa|va"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "tu es prêt": {
+    "ipa": [
+      "ty|ɛ|pʁɛ",
+      "tɛ|pʁɛ"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "quelle heure est il": {
+    "ipa": [
+      "kɛl|œʁ|ɛ|til",
+      "kɛl|œʁ|ɛt|il"
+    ],
+    "som": "entonação",
+    "dica": "Alterne pergunta e afirmação. Compare o movimento final sem exigir uma melodia única.",
+    "par": []
+  },
+  "je ne sais pas": {
+    "ipa": [
+      "ʒə|nə|sɛ|pa",
+      "ʒə|n|sɛ|pa"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "je sais pas": {
+    "ipa": [
+      "ʒə|sɛ|pa",
+      "ʃɛ|pa"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "il y a": {
+    "ipa": [
+      "il|j|a",
+      "il|i|a",
+      "ja"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "je suis": {
+    "ipa": [
+      "ʒə|sɥi",
+      "ʃɥi",
+      "ʃy"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "tu as": {
+    "ipa": [
+      "ty|a",
+      "ta"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "tu es": {
+    "ipa": [
+      "ty|ɛ",
+      "tɛ"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "je peux": {
+    "ipa": [
+      "ʒə|pø",
+      "ʃ|pø"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  },
+  "je vais": {
+    "ipa": [
+      "ʒə|vɛ",
+      "ʒ|vɛ"
+    ],
+    "som": "reduções",
+    "dica": "Ouça as duas formas, depois escolha o registro conforme o interlocutor.",
+    "par": []
+  }
+}
