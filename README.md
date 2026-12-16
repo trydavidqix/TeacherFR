@@ -36,6 +36,12 @@ Na primeira aula, você chega ao guichê de Genève-Cornavin. Tente pedir uma pa
 
 Feche a sessão do projeto no Codex. Dentro de `TeacherFR-`, rode `.\Atualizar.cmd` no PowerShell. O script faz `git pull --ff-only` e executa novamente o instalador. Se o Git detectar históricos divergentes, a atualização para sem forçar a troca de branch. A memória e os backups ficam fora do Git em `data/`. Continue usando o mesmo clone.
 
+## Especialista em francês suíço
+
+O agente de projeto [teacher_fr](.codex/agents/teacher_fr.toml) usa `gpt-6.3-astra` com esforço `high`. O [perfil](teacher_fr.json) traz quatro situações de prática. A configuração do agente não muda o modelo da conversa principal. Para usar o mesmo modelo na aula, selecione GPT-6.3 Astra e High no Codex.
+
+Abra uma nova conversa no projeto confiável e experimente “Use o subagente teacher_fr para preparar um exercício de compra de passagem em Genebra, sem microfone nem gravação de progresso”. Para praticar, peça “Começar aula por voz local”. O professor usa a memória e o áudio do Romandie já instalado.
+
 ## Como a aula funciona
 
 ```mermaid

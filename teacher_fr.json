@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "agent": "teacher_fr",
+  "native": "pt-BR",
+  "target": "fr-CH",
+  "memory": "romandie",
+  "scenarios": [
+    {
+      "topic": "Genève",
+      "opening": "Bonjour ! Vous allez où aujourd’hui ?",
+      "twist": "O trem mudou de plataforma",
+      "goal": "Confirmar destino e via"
+    },
+    {
+      "topic": "Lausanne",
+      "opening": "Vous préférez quelle formule ?",
+      "twist": "O prato acabou",
+      "goal": "Pedir alternativa e confirmar preço"
+    },
+    {
+      "topic": "Régie",
+      "opening": "Quand pouvez-vous visiter le studio ?",
+      "twist": "A visita foi remarcada",
+      "goal": "Negociar outra data"
+    },
+    {
+      "topic": "Vlog",
+      "opening": "Qu’est-ce qui vous a surpris à Lausanne ?",
+      "twist": "O entrevistado pede uma explicação",
+      "goal": "Reformular opinião"
+    }
+  ]
+}
