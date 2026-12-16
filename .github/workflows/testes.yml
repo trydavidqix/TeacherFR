@@ -1,0 +1,19 @@
+name: Romandie no Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Instalar em ambiente limpo, sem baixar o modelo
+        shell: cmd
+        run: call Instalar.cmd --sem-modelo
+      - name: Exercitar memória, voz simulada e cliente MCP
+        shell: cmd
+        run: .venv\Scripts\python.exe -m unittest discover -s tests -v

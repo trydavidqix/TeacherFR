@@ -1,0 +1,12 @@
+.venv/
+.bootstrap/
+.codex/
+data/
+__pycache__/
+.ruff_cache/
+*.sqlite*
+*.db*
+*.wav
+*.mp3
+*.npy
+.env*
