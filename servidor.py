@@ -12,6 +12,7 @@ mcp = FastMCP("Romandie", log_level="WARNING")
 
 for funcao in (
     memoria.progresso,
+    memoria.planejar,
     memoria.iniciar,
     memoria.marcar_etapa,
     memoria.vocabulario,
@@ -34,6 +35,61 @@ def em_thread(funcao):
 
 mcp.add_tool(em_thread(voz.ouvir))
 mcp.add_tool(em_thread(voz.falar))
+
+
+def guardar_analise(aula: int, captura: str) -> dict[str, object]:
+    """Guarde só métricas desta captura autorizada. Compare com a mesma frase, sem inferir melhora."""
+    import json
+
+    with memoria.banco() as db:
+        memoria.aberta(db, aula)
+        anterior = memoria._anterior(db, aula, "analise", captura)
+        if anterior:
+            return anterior
+        if captura not in voz.CAPTURAS:
+            raise ValueError("Captura inexistente ou expirada.")
+        referencia, dados = voz.CAPTURAS[captura]
+        ultima = db.execute(
+            "SELECT metricas FROM amostras WHERE referencia=? ORDER BY instante DESC LIMIT 1",
+            (referencia,),
+        ).fetchone()
+        db.execute(
+            "INSERT INTO amostras VALUES(?,?,?,?,?)",
+            (
+                aula,
+                captura,
+                referencia,
+                json.dumps(dados),
+                memoria.iso(memoria.agora()),
+            ),
+        )
+        antes = json.loads(ultima[0]) if ultima else {}
+        diferenca = {
+            k: round(dados[k] - antes[k], 3)
+            for k in (
+                "duracao_s",
+                "fracao_falada",
+                "contorno_final_semitons",
+                "fonemas_por_segundo",
+            )
+            if k in dados and k in antes
+        }
+        return memoria._salvar(
+            db,
+            aula,
+            "analise",
+            captura,
+            {
+                "captura": captura,
+                "diferenca": diferenca,
+                "anterior": antes.get("ipa_estimado"),
+            },
+        )
+
+
+mcp.add_tool(guardar_analise)
+mcp.add_tool(memoria.desempenho)
+mcp.add_tool(voz.interromper)
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")

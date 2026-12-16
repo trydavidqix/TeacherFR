@@ -4,6 +4,15 @@ import asyncio
 import os
 import subprocess
 import threading
+import re
+import tempfile
+import unicodedata
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+from filelock import FileLock
+from collections import OrderedDict
+import pronuncia
 from functools import lru_cache
 from typing import Annotated, Any, Literal
 
@@ -18,6 +27,70 @@ Voz = Literal["Ariane", "Fabrice", "Francisca"]
 Idioma = Literal["fr", "pt", "auto"]
 AUDIO = threading.Lock()
 MODELO = "base"
+PARAR = threading.Event()
+EM_USO = FileLock(str(Path(tempfile.gettempdir()) / "romandie-voz.lock"), timeout=0)
+CAPTURAS = OrderedDict()
+ULTIMOS = OrderedDict()
+COMANDOS = {
+    "repete": "repetir",
+    "repita": "repetir",
+    "repetez": "repetir",
+    "mais devagar": "devagar",
+    "plus lentement": "devagar",
+    "traduz": "traduzir",
+    "traduis": "traduzir",
+    "explica em portugues": "explicar_pt",
+    "fala apenas em frances": "so_fr",
+    "so frances": "so_fr",
+    "corrige minha pronuncia": "pronuncia",
+    "sem legenda": "sem_legenda",
+    "pausar": "pausar",
+    "pausa": "pausar",
+    "pause": "pausar",
+    "pare": "pausar",
+    "so texto": "texto",
+    "continuar": "continuar",
+    "continue": "continuar",
+    "encerrar aula": "encerrar",
+    "terminer le cours": "encerrar",
+}
+
+
+def comando(texto):
+    sem_acentos = unicodedata.normalize("NFD", texto.lower())
+    return COMANDOS.get(" ".join(re.sub("[^a-z ]", "", sem_acentos).split()))
+
+
+def _guardar(cache, chave, valor):
+    cache[chave] = valor
+    if len(cache) > 12:
+        cache.popitem(last=False)
+
+
+@contextmanager
+def exclusivo():
+    if not AUDIO.acquire(blocking=False):
+        raise RuntimeError("Áudio em uso. Aguarde o fim do turno.")
+    try:
+        PARAR.clear()
+        with EM_USO:
+            yield
+    finally:
+        AUDIO.release()
+
+
+def interromper() -> dict[str, Any]:
+    """Cancele o turno de áudio atual deste servidor. Não abre o microfone."""
+    if not AUDIO.locked():
+        return {"interrompido": False}
+    PARAR.set()
+    try:
+        import sounddevice as sd
+
+        sd.stop()
+    except Exception:
+        pass
+    return {"interrompido": True}
 
 
 @lru_cache(maxsize=1)
@@ -36,7 +109,7 @@ def preparar_modelo():
     modelo()
 
 
-def transcrever(amostras, taxa, idioma):
+def normalizar(amostras, taxa):
     import miniaudio
     import numpy as np
 
@@ -46,18 +119,27 @@ def transcrever(amostras, taxa, idioma):
             formato, 1, taxa, amostras.tobytes(), formato, 1, 16000
         )
         amostras = np.frombuffer(raw, dtype=np.float32)
+    return amostras.reshape(-1)
+
+
+def transcrever(amostras, taxa, idioma):
+    import numpy as np
+
+    amostras = normalizar(amostras, taxa)
     if not amostras.size or np.max(np.abs(amostras)) < 0.001:
         return {"texto": "", "aviso": "Sem sinal. Confira o microfone."}
     segmentos, info = modelo().transcribe(
         amostras.reshape(-1),
         language=None if idioma == "auto" else idioma,
         initial_prompt="Genève, Lausanne, le Léman." if idioma == "fr" else None,
+        beam_size=3,
         vad_filter=True,
         condition_on_previous_text=False,
     )
     texto = " ".join(s.text.strip() for s in segmentos if s.no_speech_prob < 0.6)
     return {
         "texto": texto,
+        "comando": comando(texto),
         "idioma": info.language,
         "aviso": "Confirme trechos incertos."
         if texto
@@ -66,14 +148,21 @@ def transcrever(amostras, taxa, idioma):
 
 
 def ouvir(
-    idioma: Idioma = "fr", segundos: Annotated[int, Field(ge=2, le=30)] = 8
+    idioma: Idioma = "fr",
+    segundos: Annotated[int, Field(ge=2, le=30)] = 8,
+    referencia: Annotated[str, Field(min_length=1, max_length=180)] | None = None,
+    evento: str | None = None,
 ) -> dict[str, Any]:
     """Somente em aula por voz autorizada. Capture uma resposta após o sinal, por 2 a 30 s."""
     import sounddevice as sd
 
-    with AUDIO:
+    with exclusivo():
+        if evento and ("ouvir", evento) in ULTIMOS:
+            return ULTIMOS["ouvir", evento]
         modelo()  # Carregue antes de sinalizar.
         taxa = int(sd.query_devices(kind="input")["default_samplerate"])
+        if PARAR.is_set():
+            return {"interrompido": True}
         if os.name == "nt":
             import winsound
 
@@ -81,7 +170,26 @@ def ouvir(
         dados = sd.rec(
             segundos * taxa, samplerate=taxa, channels=1, dtype="float32", blocking=True
         )
-        return transcrever(dados, taxa, idioma)
+        if PARAR.is_set():
+            return {"interrompido": True}
+        audio = normalizar(dados, taxa)
+        resposta = transcrever(audio, 16000, idioma)
+        if PARAR.is_set():
+            return {"interrompido": True}
+        if (
+            referencia
+            and not resposta.get("comando")
+            and resposta.get("idioma") == "fr"
+        ):
+            analise = pronuncia.analisar(audio, referencia)
+            resposta["analise"] = analise
+            if "duracao_s" in analise:
+                chave = uuid.uuid4().hex
+                _guardar(CAPTURAS, chave, (pronuncia.chave(referencia), analise))
+                resposta["captura"] = chave
+        if evento:
+            _guardar(ULTIMOS, ("ouvir", evento), resposta)
+        return resposta
 
 
 async def sintetizar(texto, voz, devagar):
@@ -109,6 +217,8 @@ def reproduzir(audio):
         nchannels=1,
         sample_rate=taxa,
     )
+    if PARAR.is_set():
+        return
     sd.play(np.asarray(pcm.samples), samplerate=taxa, blocking=True)
 
 
@@ -143,14 +253,25 @@ def falar_windows(texto, voz, devagar):
         ROM_LANG=VOZES[voz][:5],
         ROM_RATE="-2" if devagar else "0",
     )
-    proc = subprocess.run(
+    with subprocess.Popen(
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", SAPI],
         env=ambiente,
-        capture_output=True,
-        check=True,
-        timeout=100,
-    )
-    return proc.stdout.decode("ascii", "replace").strip()
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    ) as proc:
+        for _ in range(1000):
+            if PARAR.is_set():
+                proc.kill()
+                return ""
+            try:
+                saida, _ = proc.communicate(timeout=0.1)
+                if proc.returncode:
+                    raise RuntimeError("Falha na voz SAPI")
+                return saida.decode("ascii", "replace").strip()
+            except subprocess.TimeoutExpired:
+                continue
+        proc.kill()
+        raise TimeoutError("SAPI")
 
 
 def falar(
@@ -158,26 +279,38 @@ def falar(
     voz: Voz = "Ariane",
     devagar: bool = False,
     online: bool = True,
+    evento: str | None = None,
 ) -> dict[str, Any]:
     """Reproduza uma frase. Online envia o texto ao Edge. Offline usa vozes SAPI do Windows."""
-    with AUDIO:
-        falha = None
-        if online:
-            try:
-                audio = asyncio.run(
-                    asyncio.wait_for(sintetizar(texto, voz, devagar), 15)
-                )
-                reproduzir(audio)
-                return {"motor": "Edge", "voz": VOZES[voz]}
-            except Exception as exc:
-                falha = type(exc).__name__
+    with exclusivo():
+        if evento and ("falar", evento) in ULTIMOS:
+            return ULTIMOS["falar", evento]
+        resultado = _falar(texto, voz, devagar, online)
+        if PARAR.is_set():
+            return {"motor": "interrompido"}
+        if evento:
+            _guardar(ULTIMOS, ("falar", evento), resultado)
+        return resultado
+
+
+def _falar(texto, voz, devagar, online):
+    falha = None
+    if online:
         try:
-            cultura = falar_windows(texto, voz, devagar)
-            return {"motor": "Windows", "idioma": cultura, "falha_edge": falha}
+            audio = asyncio.run(asyncio.wait_for(sintetizar(texto, voz, devagar), 15))
+            reproduzir(audio)
+            return {"motor": "Edge", "voz": VOZES[voz]}
         except Exception as exc:
-            return {
-                "motor": "texto",
-                "falha_edge": falha,
-                "falha_local": type(exc).__name__,
-                "aviso": "Sem reprodução. Mostre o texto e suspenda a avaliação de escuta.",
-            }
+            falha = type(exc).__name__
+    if PARAR.is_set():
+        return {"motor": "interrompido"}
+    try:
+        cultura = falar_windows(texto, voz, devagar)
+        return {"motor": "Windows", "idioma": cultura, "falha_edge": falha}
+    except Exception as exc:
+        return {
+            "motor": "texto",
+            "falha_edge": falha,
+            "falha_local": type(exc).__name__,
+            "aviso": "Sem reprodução. Mostre o texto e suspenda a avaliação de escuta.",
+        }

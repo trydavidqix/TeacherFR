@@ -22,11 +22,19 @@ py.exe -3 -m venv .bootstrap\tools || goto requisito
 
 :sincronizar
 echo [2/4] Sincronizando Python 3.12 e dependencias de uv.lock...
-"%UV%" sync --locked --python 3.12 || goto falha
+set "EXTRA="
+if exist ".bootstrap\acustica" set "EXTRA=--extra acustica"
+for %%G in (%*) do if /i "%%~G"=="--acustica" set "EXTRA=--extra acustica"
+"%UV%" sync --locked --python 3.12 %EXTRA% || goto falha
+if defined EXTRA (
+    if not exist ".bootstrap" mkdir ".bootstrap"
+    echo acustica> .bootstrap\acustica
+)
 echo [3/4] Testando memoria e servidor MCP com dados temporarios...
 .venv\Scripts\python.exe -m unittest discover -s tests -q || goto falha
 echo [4/4] Configurando Romandie...
 .venv\Scripts\python.exe preparar.py %* || goto falha
+echo Para conferir os recursos, execute Diagnostico.cmd
 popd
 exit /b 0
 

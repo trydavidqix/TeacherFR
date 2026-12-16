@@ -8,4 +8,4 @@ if exist .venv\Scripts\python.exe (
     echo Execute Instalar.cmd primeiro.
 )
 popd
-pause
+if not defined CI pause

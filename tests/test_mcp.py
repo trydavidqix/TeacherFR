@@ -17,7 +17,14 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
             Path(self.enterContext(tempfile.TemporaryDirectory())) / "Aula de francês"
         )
         self.raiz.mkdir()
-        for arquivo in ("curso.py", "memoria.py", "servidor.py", "voz.py"):
+        for arquivo in (
+            "curso.py",
+            "memoria.py",
+            "servidor.py",
+            "voz.py",
+            "teacher_fr.json",
+            "pronuncia.py",
+        ):
             shutil.copy(preparar.RAIZ / arquivo, self.raiz)
 
     def test_configuracao_repetida(self):
@@ -38,7 +45,7 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
         params = StdioServerParameters(command=conf["command"], args=conf["args"])
         async with stdio_client(params) as canais, ClientSession(*canais) as cliente:
             await cliente.initialize()
-            self.assertEqual(len((await cliente.list_tools()).tools), 10)
+            self.assertEqual(len((await cliente.list_tools()).tools), 14)
 
             async def chamar(nome, **args):
                 resultado = await cliente.call_tool(nome, args)

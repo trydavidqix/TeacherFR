@@ -32,6 +32,9 @@ tool_timeout_sec = 150
         raise ValueError(f"Já existe uma configuração manual de romandie em {config}.")
     else:
         novo = anterior + ("\n" if anterior else "") + secao
+    tabela = tomllib.loads(novo)
+    if "agents" not in tabela:
+        novo += "\n[agents]\nenabled = true\n"
     tomllib.loads(novo)
     if novo != anterior:
         config.write_text(novo, encoding="utf-8")
@@ -42,6 +45,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--sem-modelo", action="store_true", help="Pular o download do Whisper"
+    )
+    parser.add_argument(
+        "--acustica",
+        action="store_true",
+        help="Instalar modelo fonético francês opcional",
     )
     args = parser.parse_args()
     print("MCP configurado em", configurar(RAIZ, sys.executable))
@@ -55,6 +63,18 @@ if __name__ == "__main__":
         except Exception as erro:
             print("Aviso: o ditado está pendente.", erro)
             print("Execute novamente o instalador com acesso ao Hugging Face.")
+    if args.acustica and not args.sem_modelo:
+        import pronuncia
+
+        print(
+            "Preparando modelo Cnam-LMSSC em francês, uso não comercial (CC BY-NC 4.0)."
+        )
+        try:
+            pronuncia.pasta_modelo(baixar=True)
+            pronuncia.modelo()
+            print("Modelo acústico pronto.")
+        except Exception as erro:
+            print("AVISO — modelo opcional pendente.", erro)
     print(
         "Para estudar por texto, abra ou reabra esta pasta no Codex local e digite 'Começar aula'."
     )
