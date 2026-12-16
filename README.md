@@ -4,11 +4,21 @@ Aulas particulares de francês da Suíça romanda para David, com explicações 
 
 ## Primeira aula no Nitro
 
-1. No Windows 10 ou 11 x64, [baixe o ZIP privado](https://github.com/trydavidqix/TeacherFR-/archive/refs/heads/main.zip) com o GitHub conectado. Extraia tudo para uma pasta permanente e gravável, por exemplo `C:\Romandie`. Também pode usar `git clone https://github.com/trydavidqix/TeacherFR-.git`.
-2. Abra a pasta que contém este README e execute **Instalar.cmd**. A primeira instalação precisa de internet. Ela verifica o SHA-256 do uv, prepara Python 3.12 e dependências, cria a configuração MCP do projeto e baixa o Whisper multilíngue. Não requer chave de API. Para pular o modelo de voz, use `.\Instalar.cmd --sem-modelo` no PowerShell.
-3. Execute **Testar-voz.cmd**. Enter testa as três vozes com frases de exemplo. Digite LOCAL para usar somente o sintetizador do Windows. Para testar o microfone, digite S e fale após o sinal. Confira a transcrição exibida.
-4. Abra a pasta no **Codex local para Windows**, conectado à sua conta. Confirme a confiança no projeto após revisar os arquivos. Se a pasta já estava aberta, reabra e crie uma nova conversa. Use execução nativa do Windows para acessar o microfone. A sessão Cloud não controla os dispositivos do Nitro.
-5. Envie **“Começar aula por voz com Ariane. Sou iniciante. Vamos de Genebra a Lausanne.”** Responda em francês depois do sinal. Para estudar digitando, envie **“Começar aula por texto”**.
+No Windows 10 ou 11 x64, use o PowerShell com Git, acesso ao repositório privado e o Codex local. Se o computador já tem Python 3 ou [uv](https://docs.astral.sh/uv/), basta executar estes três comandos na pasta onde quer guardar o projeto.
+
+```powershell
+git clone https://github.com/trydavidqix/TeacherFR-.git
+cd TeacherFR-
+.\Instalar.cmd
+```
+
+Se faltar tanto Python quanto uv, execute `winget install --id astral-sh.uv --exact` uma vez e reabra o PowerShell.
+
+O instalador usa o uv existente ou instala uma cópia local com pip e verificação SHA-256. Ele prepara Python 3.12, sincroniza as dependências de `uv.lock` na pasta `.venv`, roda os testes com dados temporários e configura o MCP deste projeto. A primeira instalação precisa de internet para baixar as dependências e o Whisper multilíngue. Para estudar por texto sem baixar o modelo, use `.\Instalar.cmd --sem-modelo`.
+
+1. Para conferir o áudio, rode `.\Testar-voz.cmd`. Enter testa as três vozes com frases de exemplo. Digite LOCAL para usar somente o sintetizador do Windows. Para testar o microfone, digite S e fale após o sinal.
+2. Abra a pasta `TeacherFR-` no **Codex local para Windows** e confirme a confiança no projeto após revisar os arquivos. Se a pasta já estava aberta, reabra e crie uma nova conversa. Use execução nativa do Windows para acessar o microfone.
+3. Envie **“Começar aula por voz com Ariane. Sou iniciante. Vamos de Genebra a Lausanne.”** Responda em francês depois do sinal. Para estudar digitando, envie **“Começar aula por texto”**.
 
 Na primeira aula, você chega ao guichê de Genève-Cornavin. Tente pedir uma passagem, confirmar o destino e descobrir de onde sai o trem. O professor ajusta a dificuldade pela sua resposta. Sem histórico, A1 é apenas o ponto de partida.
 
@@ -21,6 +31,10 @@ Na primeira aula, você chega ao guichê de Genève-Cornavin. Tente pedir uma pa
 | Parar e voltar depois | Pausar aula. / Continuar aula. |
 | Finalizar e salvar | Encerrar aula e montar o plano de amanhã. |
 | Consultar a memória | Meu progresso. Quais palavras esqueci e o que vence hoje? |
+
+## Atualizar sem perder as aulas
+
+Feche a sessão do projeto no Codex. Dentro de `TeacherFR-`, rode `.\Atualizar.cmd` no PowerShell. O script faz `git pull --ff-only` e executa novamente o instalador. Se o Git detectar históricos divergentes, a atualização para sem forçar a troca de branch. A memória e os backups ficam fora do Git em `data/`. Continue usando o mesmo clone.
 
 ## Como a aula funciona
 

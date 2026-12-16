@@ -1,0 +1,2 @@
+# uv para Windows x64, usado somente quando uv.exe esta ausente.
+uv==0.13.9 --hash=sha256:6a44b2ed8111d2f60d2b92627c5dccda3f7ed7570b18ce115e569cd68c28246b
