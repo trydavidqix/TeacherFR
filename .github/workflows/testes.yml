@@ -26,12 +26,17 @@ jobs:
           if not exist .codex\config.toml exit /b 1
           call Diagnostico.cmd || exit /b 1
           git diff --exit-code
+      - name: Sondar Edge com frases públicas, sem microfone ou reprodução
+        shell: cmd
+        run: .venv\Scripts\python.exe -m tests.edge_online
       - name: Instalar extra acústico com o instalador do Nitro
         shell: cmd
-        run: call Instalar.cmd --acustica --sem-modelo
-      - name: Verificar imports e execução sem o extra de testes
+        run: call Instalar.cmd --acustica --voz-local
+      - name: Exercitar o áudio depois da instalação completa no Windows sem rede
         shell: cmd
-        run: .venv\Scripts\python.exe -c "import torch, parselmouth; from transformers import Wav2Vec2ForCTC"
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: .venv\Scripts\python.exe -m tests.audio_real
 
   fala:
     runs-on: ubuntu-latest
@@ -43,7 +48,7 @@ jobs:
       - name: Instalar CPU, Piper e dependências travadas
         run: |
           python3 -m pip install uv==0.13.9
-          uv sync --locked --extra acustica --group sintese-teste --python 3.12
+          uv sync --locked --extra acustica --extra voz-local --python 3.12
       - name: Preparar modelos de teste e de produção
         run: .venv/bin/python -m tests.audio_real --baixar
       - name: Testar offline com síntese FR e PT-BR, Whisper, IPA, CTC, F0 e pausas

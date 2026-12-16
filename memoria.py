@@ -1,7 +1,7 @@
 """Memória local de um aluno. As datas persistidas são UTC."""
 
-import sqlite3
 import json
+import sqlite3
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -10,7 +10,7 @@ from typing import Annotated, Any, Literal
 from fsrs import Card, Rating, Scheduler
 from pydantic import Field
 
-from curso import CENARIOS, METODOS, DURACOES, roteiro
+from curso import CENARIOS, DURACOES, METODOS, NIVEIS, roteiro
 
 PASTA = Path(__file__).resolve().parent / "data"
 NIVEL = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -150,12 +150,48 @@ def desempenho(
         return {"registrado": bool(cur.rowcount), "evento": evento}
 
 
+# Incorpora escuta de versões antigas sem copiar nem alterar os registros originais.
+MEDIDAS = """
+WITH medidas AS (
+ SELECT aula, habilidade, acertos, total, evidencia, instante FROM desempenho
+ UNION ALL
+ SELECT id, 'compreensão oral', acertos, perguntas, 'Escuta no resumo anterior', fim
+ FROM aulas WHERE fim IS NOT NULL AND perguntas>0 AND acertos BETWEEN 0 AND perguntas
+ AND NOT EXISTS (SELECT 1 FROM desempenho d WHERE d.aula=aulas.id AND d.habilidade='compreensão oral')
+)
+"""
+
+
+def _progressao(db, nivel):
+    # A promoção continua exigindo avaliação humana/pedagógica do contexto e da autonomia.
+    registros = linhas(
+        db,
+        MEDIDAS
+        + """
+        SELECT a.cenario, m.habilidade, m.evidencia, m.acertos,m.total FROM medidas m
+        JOIN aulas a ON a.id=m.aula WHERE a.nivel=? AND a.fim IS NOT NULL
+        ORDER BY m.instante DESC LIMIT 20""",
+        nivel,
+    )
+    contextos = sorted(
+        {x["cenario"] for x in registros if x["total"] and x["acertos"] == x["total"]}
+    )
+    seguinte = NIVEIS[NIVEIS.index(nivel) + 1] if nivel in NIVEIS[:-1] else None
+    return {
+        "nivel_de_trabalho": nivel,
+        "contextos_com_acerto_integral": contextos,
+        "sondar_nivel": seguinte if len(contextos) >= 2 else None,
+        "criterio": "Verificar autonomia em dois cenários. Um acerto com ajuda não demonstra domínio.",
+    }
+
+
 def _habilidades(db):
     dados = {}
     for habilidade in METODOS:
         recentes = linhas(
             db,
-            """SELECT aula,acertos,total,evidencia FROM desempenho
+            MEDIDAS
+            + """SELECT aula,acertos,total,evidencia FROM medidas
             WHERE habilidade=? ORDER BY instante DESC LIMIT 10""",
             habilidade,
         )
@@ -178,7 +214,8 @@ def _semana(db):
         ),
         "habilidades": linhas(
             db,
-            "SELECT habilidade,sum(acertos) AS acertos,sum(total) AS total FROM desempenho WHERE instante>=? GROUP BY habilidade",
+            MEDIDAS
+            + "SELECT habilidade,sum(acertos) AS acertos,sum(total) AS total FROM medidas WHERE instante>=? GROUP BY habilidade",
             limite,
         ),
         "revisoes": linhas(
@@ -239,6 +276,7 @@ def progresso() -> dict[str, Any]:
             "habilidades": _habilidades(db),
             "semana": _semana(db),
             "sugestao": _estrategia(db),
+            "progressao": _progressao(db, historico[0]["nivel"] if historico else "A1"),
             "ultimas_analises": linhas(
                 db,
                 "SELECT referencia,captura,instante FROM amostras ORDER BY instante DESC LIMIT 5",
@@ -329,12 +367,10 @@ def iniciar(
             if modo == "nivelamento":
                 plano.update(
                     metodo="Sondagem progressiva sem pistas",
-                    sondagem=[
-                        "Apresente-se e faça um pedido.",
-                        "Explique um imprevisto passado.",
-                        "Negocie uma solução e defenda uma alternativa.",
-                        "Reformule em outro registro e explique uma nuance.",
-                    ],
+                    sondagem={
+                        nivel: roteiro(atual["cenario"], 1, nivel=nivel)["desafio"]
+                        for nivel in NIVEIS
+                    },
                 )
             if modo == "livre":
                 plano["metodo"] = "Conversação livre com reformulação ao final"

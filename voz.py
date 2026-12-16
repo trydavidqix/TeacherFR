@@ -2,21 +2,22 @@
 
 import asyncio
 import os
-import subprocess
-import threading
 import re
+import subprocess
 import tempfile
+import threading
 import unicodedata
 import uuid
-from contextlib import contextmanager
-from pathlib import Path
-from filelock import FileLock
 from collections import OrderedDict
-import pronuncia
+from contextlib import contextmanager
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Any, Literal
 
+from filelock import FileLock
 from pydantic import Field
+
+import pronuncia
 
 VOZES = {
     "Ariane": "fr-CH-ArianeNeural",
@@ -192,9 +193,19 @@ def ouvir(
         return resposta
 
 
-async def sintetizar(texto, voz, devagar):
+@lru_cache(maxsize=1)
+def motor_edge():
     import edge_tts
 
+    # Some a cadeia de confiança do sistema à do certifi. Mantenha validação TLS.
+    from edge_tts.network import SSL_CTX
+
+    SSL_CTX.load_default_certs()
+    return edge_tts
+
+
+async def sintetizar(texto, voz, devagar):
+    edge_tts = motor_edge()
     fala = edge_tts.Communicate(texto, VOZES[voz], rate="-20%" if devagar else "+0%")
     audio = bytearray()
     async for bloco in fala.stream():
@@ -281,7 +292,7 @@ def falar(
     online: bool = True,
     evento: str | None = None,
 ) -> dict[str, Any]:
-    """Reproduza uma frase. Online envia o texto ao Edge. Offline usa vozes SAPI do Windows."""
+    """Reproduza uma frase. Online envia o texto ao Edge. Offline usa Windows ou Piper pré-instalado."""
     with exclusivo():
         if evento and ("falar", evento) in ULTIMOS:
             return ULTIMOS["falar", evento]
@@ -308,9 +319,24 @@ def _falar(texto, voz, devagar, online):
         cultura = falar_windows(texto, voz, devagar)
         return {"motor": "Windows", "idioma": cultura, "falha_edge": falha}
     except Exception as exc:
+        falha_local = type(exc).__name__
+    if PARAR.is_set():
+        return {"motor": "interrompido"}
+    try:
+        import voz_local
+
+        idioma = "pt" if voz == "Francisca" else "fr"
+        reproduzir(voz_local.sintetizar(texto, idioma, devagar))
+        return {
+            "motor": "Piper",
+            "idioma": "pt-BR" if idioma == "pt" else "fr-FR",
+            "falha_edge": falha,
+        }
+    except Exception as exc:
         return {
             "motor": "texto",
             "falha_edge": falha,
-            "falha_local": type(exc).__name__,
+            "falha_local": falha_local,
+            "falha_piper": type(exc).__name__,
             "aviso": "Sem reprodução. Mostre o texto e suspenda a avaliação de escuta.",
         }

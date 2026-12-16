@@ -1,6 +1,8 @@
 import unittest
-from unittest.mock import patch, Mock, AsyncMock
+from unittest.mock import AsyncMock, Mock, patch
+
 import numpy as np
+
 import pronuncia as p
 import voz
 

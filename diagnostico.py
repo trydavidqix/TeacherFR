@@ -68,6 +68,7 @@ def integridade():
         "aula.py",
         "pronuncia.py",
         "voz.py",
+        "voz_local.py",
         "memoria.py",
         "preparar.py",
         "pyproject.toml",
@@ -226,9 +227,18 @@ def vozes_locais():
     return ", ".join(saida.splitlines())
 
 
+def piper():
+    import voz_local
+
+    for idioma in voz_local.VOZES:
+        voz_local.modelo(idioma)
+    return "fr-FR e pt-BR carregados localmente"
+
+
 def catalogo():
-    import edge_tts
     import voz
+
+    edge_tts = voz.motor_edge()
 
     async def listar():
         return await asyncio.wait_for(edge_tts.list_voices(), 12)
@@ -306,6 +316,7 @@ def principal(online=False):
     verificar("Entrada", lambda: dispositivo("input"), True)
     verificar("Saída", lambda: dispositivo("output"), True)
     verificar("Vozes locais", vozes_locais, True)
+    verificar("Piper opcional", piper, True)
     if online:
         verificar("Catálogo Edge", catalogo, True)
     else:

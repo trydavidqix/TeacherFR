@@ -2,23 +2,49 @@
 
 Aulas particulares de francês da Suíça romanda para David, com explicações em português do Brasil. O próprio Codex conduz a conversa. Um servidor MCP deste projeto cuida da voz, da memória e das revisões.
 
-## Primeira aula no Nitro
+## Instalar no Nitro
 
-No Windows 10 ou 11 x64, use o PowerShell com Git, acesso ao repositório privado e o Codex local. Se o computador já tem Python 3 ou [uv](https://docs.astral.sh/uv/), basta executar estes três comandos na pasta onde quer guardar o projeto.
+No Windows 10 ou 11 x64, abra o PowerShell com Git, acesso ao repositório privado e o Codex local. Use Python 3 ou [uv](https://docs.astral.sh/uv/). Se faltarem ambos, rode `winget install --id astral-sh.uv --exact` uma vez e reabra o terminal.
+
+### Primeira instalação
 
 ```powershell
 git clone https://github.com/trydavidqix/TeacherFR-.git
 cd TeacherFR-
-.\Instalar.cmd
+.\Instalar.cmd --acustica --voz-local
+.\Diagnostico.cmd
+.\Testar-voz.cmd
 ```
 
-Se faltar tanto Python quanto uv, execute `winget install --id astral-sh.uv --exact` uma vez e reabra o PowerShell.
+### Se você já tem o repositório
 
-O instalador usa o uv existente ou instala uma cópia local com pip e verificação SHA-256. Ele prepara Python 3.12, sincroniza as dependências de `uv.lock` na pasta `.venv`, roda os testes com dados temporários e configura o MCP deste projeto. A primeira instalação precisa de internet para baixar as dependências e o Whisper multilíngue. Para estudar por texto sem baixar o modelo, use `.\Instalar.cmd --sem-modelo`.
+Feche a sessão do projeto no Codex. Use o mesmo clone para preservar `data/`. Execute na pasta `TeacherFR-`.
 
-1. Para conferir o áudio, rode `.\Testar-voz.cmd`. Enter testa as três vozes com frases de exemplo. Digite LOCAL para usar somente o sintetizador do Windows. Para testar o microfone, digite S e fale após o sinal.
-2. Abra a pasta `TeacherFR-` no **Codex local para Windows** e confirme a confiança no projeto após revisar os arquivos. Se a pasta já estava aberta, reabra e crie uma nova conversa. Use execução nativa do Windows para acessar o microfone.
-3. Envie **“Começar aula por voz com Ariane. Sou iniciante. Vamos de Genebra a Lausanne.”** Responda em francês depois do sinal. Para estudar digitando, envie **“Começar aula por texto”**.
+```powershell
+.\Atualizar.cmd --acustica --voz-local
+.\Diagnostico.cmd --online
+.\Testar-voz.cmd
+```
+
+O atualizador tenta criar um backup antes de `git pull --ff-only` quando encontra o ambiente e o banco. Se os históricos divergirem, o Git interrompe a atualização. A primeira abertura do esquema antigo também cria uma cópia antes de adicionar tabelas. Se estiver atualizando a partir do instalador antigo, a proteção antes do pull só está disponível a partir desta versão.
+
+| Comando ou opção | Resultado |
+|---|---|
+| `.\Instalar.cmd` | Prepara Python 3.12, dependências de `uv.lock`, testes temporários, MCP do projeto e Whisper base multilíngue. |
+| `--acustica` | Acrescenta PyTorch CPU, Praat e o modelo fonético francês. Uso pessoal não comercial. |
+| `--voz-local` | Acrescenta vozes Piper em fr-FR e pt-BR. Pode ser combinado com a acústica. |
+| `--sem-modelo` | Pula o download de modelos para estudar por texto. |
+| `.\Diagnostico.cmd` | Verifica instalação, arquivos, perfil, SQLite, modelos e dispositivos. Não abre o microfone. `--online` consulta também o catálogo do Edge. |
+| `.\Testar-voz.cmd` | Testa as três vozes com frases fixas. Digite LOCAL para evitar o Edge. Somente S autoriza a captura de oito segundos. |
+| `.\Praticar.cmd` | Abre uma conversa por texto pela CLI do Codex. Também é possível abrir a pasta no aplicativo. |
+
+A primeira instalação requer internet e espaço para as dependências e os modelos. Os computadores sem uv usam uma cópia local instalada com pip e verificação SHA-256. Os extras selecionados ficam em `.bootstrap/` para as próximas sincronizações. Para repetir um download que falhou, informe a opção de novo. O instalador escreve em `.codex/config.toml` dentro deste projeto. Se mover a pasta, execute-o novamente.
+
+O diagnóstico mostra **OK** quando uma verificação passou, **AVISO** para recurso opcional ou pendente e **ERRO** para falha de configuração essencial. A detecção de um dispositivo ou voz não comprova gravação nem reprodução. No Nitro, confirme o microfone, o alto-falante e a autorização em Privacidade e segurança → Microfone.
+
+## Primeira aula
+
+Abra `TeacherFR-` no Codex local em Windows nativo, revise os arquivos e confirme a confiança no projeto. Reabra a pasta após a instalação e comece uma nova conversa. Experimente **“Faça um nivelamento de 15 minutos por voz com Ariane. Explique em português brasileiro.”** Para estudar digitando, envie **“Começar aula por texto”**. O microfone é usado por turnos autorizados, com sinal no Windows.
 
 Na primeira aula, você chega ao guichê de Genève-Cornavin. Tente pedir uma passagem, confirmar o destino e descobrir de onde sai o trem. O professor ajusta a dificuldade pela sua resposta. Sem histórico, A1 é apenas o ponto de partida.
 
@@ -32,15 +58,31 @@ Na primeira aula, você chega ao guichê de Genève-Cornavin. Tente pedir uma pa
 | Finalizar e salvar | Encerrar aula e montar o plano de amanhã. |
 | Consultar a memória | Meu progresso. Quais palavras esqueci e o que vence hoje? |
 
-## Atualizar sem perder as aulas
+## Especialista e conversa principal
 
-Feche a sessão do projeto no Codex. Dentro de `TeacherFR-`, rode `.\Atualizar.cmd` no PowerShell. O script faz `git pull --ff-only` e executa novamente o instalador. Se o Git detectar históricos divergentes, a atualização para sem forçar a troca de branch. A memória e os backups ficam fora do Git em `data/`. Continue usando o mesmo clone.
+O [especialista teacher_fr](.codex/agents/teacher_fr.toml) está configurado com `gpt-6.3-astra` e esforço `high`. O [AGENTS.md](AGENTS.md) orienta a conversa principal a delegar o planejamento automaticamente na abertura e, se necessário, pedir uma adaptação após dificuldade persistente. O MCP reserva cada motivo uma vez por aula. A conversa principal guarda o parecer e controla microfone, reprodução, FSRS e histórico. A separação de papéis depende das instruções do Codex, pois [subagentes](https://developers.openai.com/codex/subagents/) herdam as permissões e os servidores MCP da conversa principal.
 
-## Especialista em francês suíço
+Somente o cliente Codex pode iniciar o subagente. A disponibilidade do modelo e da delegação depende da versão e da conta. O diagnóstico confere a configuração, sem confirmar o acesso. Na ausência do especialista, o plano local continua com o [perfil dos nove cenários](teacher_fr.json). A conversa principal deve informar quando utilizar essa alternativa.
 
-O agente de projeto [teacher_fr](.codex/agents/teacher_fr.toml) usa `gpt-6.3-astra` com esforço `high`. O [perfil](teacher_fr.json) traz quatro situações de prática. A configuração do agente não muda o modelo da conversa principal. Para usar o mesmo modelo na aula, selecione GPT-6.3 Astra e High no Codex.
+## Aulas personalizadas
 
-Abra uma nova conversa no projeto confiável e experimente “Use o subagente teacher_fr para preparar um exercício de compra de passagem em Genebra, sem microfone nem gravação de progresso”. Para praticar, peça “Começar aula por voz local”. O professor usa a memória e o áudio do Romandie já instalado.
+- Escolha 5, 15, 30, 45 ou 60 minutos. As sete etapas são proporcionais à duração. Peça nivelamento, conversação livre ou revisão dos últimos sete dias. A agenda orienta o ritmo, sem impor um cronômetro.
+- A aula mantém a pergunta pendente, a variante, o turno, o placar e a orientação salvos. A retomada parte do último registro confirmado. Aulas anteriores à atualização só poderão recuperar os campos que já existiam.
+- O professor registra tarefas de compreensão oral, expressão oral, pronúncia, gramática, vocabulário, fluência, leitura e escrita. O planejamento prioriza a menor taxa de acerto entre as habilidades observadas com dificuldade, nas últimas dez tarefas de cada uma. Considera também cartões vencidos e erros recorrentes. Ausência de observação não é nota zero. Acertos integrais em dois contextos podem motivar uma sondagem, sem promoção automática.
+- Os cenários alternam exercícios de recuperação ativa, ditado, simulação, imitação simultânea, pares mínimos e conversa livre. Para David incluem entrevistas, desenvolvimento, IA, reuniões, patrocínios, análises de tecnologia, vlogs, academia, viagens, moradia, CS2 e Fortnite.
+- Pratique septante e nonante. Para 80, huitante é comum em Vaud, Friburgo e Valais, enquanto quatre-vingts é corrente em Genebra e Neuchâtel. As duas variantes são aceitas. Compare déjeuner, dîner e souper com o uso francês e pratique régie e ça joue em contexto.
+
+### Comandos naturais
+
+“Repete”, “Mais devagar”, “Traduz”, “Explica em português”, “Fala apenas em francês”, “Corrige minha pronúncia”, “Sem legenda”, “Pausar”, “Continuar” e “Encerrar aula” podem ser digitados ou usados no turno de escuta. Em caso de dúvida sobre uma palavra curta, use texto. A ferramenta `interromper` solicita a parada do áudio no mesmo servidor. O sistema não mantém um microfone aberto durante a reprodução. Para retomar por voz em outra conversa, peça voz novamente.
+
+### Pronúncia com evidência acústica
+
+Peça **“Corrige minha pronúncia de la rue e la roue. Quero duas tentativas por voz.”** O áudio fica em memória. Ao salvar a análise, o projeto guarda a referência e métricas, incluindo a hipótese IPA, sem o sinal bruto. A comparação usa somente tentativas da mesma frase. Um ritmo maior ou uma entonação diferente não indicam melhora por si sós.
+
+O VAD estima pausas e duração. O Praat mede frequência fundamental e variação final de entonação quando há trechos sonoros suficientes. O wav2vec2 francês gera uma hipótese fonética independente do Whisper. O alinhamento CTC por Viterbi compara essa hipótese com frases de referência revisadas em [pronuncia.py](pronuncia.py). Os instantes indicam picos aproximados, não fronteiras fonéticas exatas. Para frases livres, pode haver somente pistas descritivas. Com baixa evidência, a aula continua sem nota de fonema. Use blocos de até 12 segundos.
+
+Pratique tu/tout e rue/roue, bon pain, un train, les amis, une erreur, le sport e le thé/le lait. Os exercícios abordam /y/ e /u/, nasais, /ʁ/, liaison, enchaînement, finais e /e/–/ɛ/. O modelo é de francês geral. Não identifica sotaques cantonais nem valida clinicamente a pronúncia.
 
 ## Como a aula funciona
 
@@ -55,7 +97,7 @@ flowchart TD
     C <-->|ferramentas MCP| D["SQLite · FSRS · backups"]
     C -->|frase a ler| F["MCP local · falar"]
     F -->|online| E["Edge-TTS · Ariane, Fabrice ou Francisca"]
-    F -->|modo local ou falha| S["Vozes instaladas no Windows"]
+    F -->|modo local ou falha| S["Vozes do Windows ou Piper"]
     E --> A
     S --> A
     C -->|resposta escrita| A
@@ -78,8 +120,8 @@ Os tempos orientam o professor. Não há cronômetro rígido. Os nove cenários 
 - `data/romandie.sqlite3` guarda uma aula em andamento, histórico, nível, erros por categoria, vocabulário, notas e respostas de compreensão oral. O [FSRS](https://github.com/open-spaced-repetition/py-fsrs) calcula os intervalos com retenção alvo de 90%. Uma palavra apresentada só recebe nota depois de uma tentativa. As datas persistidas usam UTC. A fila aparece ao abrir a aula, sem notificações externas.
 - Ao encerrar, uma cópia consistente vai para `data/backups/`. Para restaurar, feche o Codex, guarde uma cópia da pasta `data` em outro local, renomeie o banco atual e copie o backup desejado como `data/romandie.sqlite3`. Preserve essa pasta ao atualizar ou trocar de máquina. Os backups locais não protegem contra perda do disco.
 - O Git ignora banco, backups, áudios, ambiente e configuração local. Os arquivos de memória não são criptografados pelo projeto. Proteja a conta do Windows e evite pastas compartilhadas.
-- O áudio captado fica em memória e o Whisper roda no computador. A transcrição e os dados consultados pelas ferramentas entram na conversa do Codex. O Edge recebe o texto a sintetizar. Use voz local para evitar esse envio. O Codex ainda precisa de conexão e está sujeito aos limites da sua conta.
-- A voz local pode ter outra variedade de francês ou português. Se não houver voz disponível, a aula continua por texto. Uma transcrição correta não prova pronúncia correta. Não há análise acústica de fonemas.
+- O áudio captado fica em memória e o Whisper roda no computador. A transcrição e os dados consultados pelas ferramentas entram na conversa do Codex. No modo online o Edge recebe o texto a sintetizar. Use voz local para evitar esse envio. O Codex ainda precisa de conexão e está sujeito aos limites da sua conta.
+- Ariane e Fabrice usam fr-CH. Francisca usa pt-BR. A voz local pode ter outra variedade de francês ou português. Se não houver voz disponível, a aula continua por texto. Uma transcrição correta não prova pronúncia correta. A análise acústica requer o extra opcional.
 
 ### Se algo falhar
 
@@ -103,4 +145,20 @@ No PowerShell dentro da pasta, os dois primeiros comandos consultam o progresso 
 
 A CLI aceita os nomes e campos definidos em [memoria.py](memoria.py). Por exemplo, `aula.py iniciar cenario=trem` abre uma aula real e `aula.py marcar_etapa aula=1 etapa=3 "ponto=Praticar la voie"` salva uma etapa para a aula de ID 1. Use o ID devolvido na abertura.
 
-Para desenvolvimento com [uv](https://docs.astral.sh/uv/), use `uv sync --locked`, depois `uv run python preparar.py --sem-modelo` e `uv run python -m unittest discover -s tests -v`. O instalador escreve apenas a seção gerenciada em `.codex/config.toml`, com caminhos absolutos locais. O servidor usa stdio, sem abrir porta. A integração de voz é própria, com [faster-whisper](https://github.com/SYSTRAN/faster-whisper) e [edge-tts](https://github.com/rany2/edge-tts). Em Linux o sounddevice também precisa de PortAudio. A voz de reserva usa o Windows PowerShell e System.Speech.
+Para desenvolvimento com [uv](https://docs.astral.sh/uv/), use `uv sync --locked`, depois `uv run python preparar.py --sem-modelo` e `uv run python -m unittest discover -s tests -v`. O instalador usa caminhos absolutos locais e habilita agentes se a seção ainda não existir. O servidor usa stdio, sem abrir porta. A integração de voz é própria, com [faster-whisper](https://github.com/SYSTRAN/faster-whisper) e [edge-tts](https://github.com/rany2/edge-tts). Em Linux o sounddevice também precisa de PortAudio. A reserva usa System.Speech pelo Windows PowerShell e, se necessário, Piper. O modo local não envia frases ao Edge.
+
+
+## Reprodução dos testes e referências
+
+A suíte convencional usa dados temporários. Para repetir o ensaio de voz sem microfone, faça a preparação com internet e depois rode o teste. Este bloqueia conexões de socket durante a síntese, a transcrição e a análise. A sonda opcional do Edge usa apenas frases públicas fixas e verifica se houve áudio decodificável. Falhas externas geram aviso.
+
+```powershell
+uv sync --locked --extra acustica --extra voz-local
+.\.venv\Scripts\python.exe -m tests.audio_real --baixar
+.\.venv\Scripts\python.exe -m tests.audio_real
+.\.venv\Scripts\python.exe -m tests.edge_online
+```
+
+- [Guia oficial fide de planejamento por cenários](https://fide-info.ch/doc/567/fideFR_GuidePlanificationCours.pdf) e [escala de controle fonológico do Conselho da Europa](https://rm.coe.int/the-new-scalefor-phonological-control-piccardo-/1680788b29). A avaliação prioriza a inteligibilidade e a realização da tarefa.
+- [Cnam-LMSSC, wav2vec2-french-phonemizer-v2](https://huggingface.co/Cnam-LMSSC/wav2vec2-french-phonemizer-v2), licença CC BY-NC 4.0, revisão fixada no código. [Fundamentos do alinhamento CTC](https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_tutorial.html).
+- [Piper](https://github.com/OHF-Voice/piper1-gpl), [SIWIS francês](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD) e [Faber português do Brasil](https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD). As fichas citam os conjuntos SIWIS da Universidade de Edimburgo, CC BY 4.0, e OHF-Voice, CC0. Os pesos são baixados dos fornecedores.

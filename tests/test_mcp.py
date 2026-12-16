@@ -22,6 +22,7 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
             "memoria.py",
             "servidor.py",
             "voz.py",
+            "voz_local.py",
             "teacher_fr.json",
             "pronuncia.py",
         ):
@@ -54,6 +55,28 @@ class Integracao(unittest.IsolatedAsyncioTestCase):
 
             self.assertIsNone((await chamar("progresso"))["aula_atual"])
             aula = (await chamar("iniciar", cenario="software"))["aula"]
+            self.assertTrue((await chamar("planejar", aula=aula))["delegar"])
+            self.assertFalse((await chamar("planejar", aula=aula))["delegar"])
+            await chamar(
+                "marcar_etapa",
+                aula=aula,
+                etapa=2,
+                ponto="Reunião",
+                pergunta="Pourquoi ?",
+                turno=1,
+            )
+            self.assertEqual(
+                (await chamar("iniciar"))["estado"]["pergunta"], "Pourquoi ?"
+            )
+            await chamar(
+                "desempenho",
+                aula=aula,
+                habilidade="escrita",
+                evento="e1",
+                acertos=1,
+                total=2,
+                evidencia="Tempo verbal",
+            )
             c = await chamar(
                 "vocabulario", aula=aula, frances="déployer", portugues="implantar"
             )

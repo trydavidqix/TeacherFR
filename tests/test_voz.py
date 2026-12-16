@@ -28,6 +28,7 @@ class Audio(unittest.TestCase):
         ):
             self.assertEqual(voz.falar("Bonjour")["motor"], "Windows")
             local.side_effect = OSError()
+            self.enterContext(patch("voz_local.sintetizar", side_effect=ImportError))
             self.assertEqual(
                 voz.falar("Oi", "Francisca", online=False)["motor"], "texto"
             )
@@ -59,3 +60,16 @@ class Audio(unittest.TestCase):
             )
             self.assertAlmostEqual(len(stt.call_args.args[0]), 32000, delta=5)
             self.assertIn("Lausanne", stt.call_args.kwargs["initial_prompt"])
+
+    def test_piper_sem_envio(self):
+        with (
+            patch.object(voz, "falar_windows", side_effect=OSError),
+            patch.object(voz, "sintetizar") as online,
+            patch("voz_local.sintetizar", return_value=b"wav") as local,
+            patch.object(voz, "reproduzir"),
+        ):
+            self.assertEqual(
+                voz.falar("Salut", devagar=True, online=False)["motor"], "Piper"
+            )
+            local.assert_called_once_with("Salut", "fr", True)
+            online.assert_not_called()

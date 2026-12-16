@@ -127,7 +127,7 @@ class Memoria(unittest.TestCase):
 
     def test_sem_evidencia(self):
         n = m.iniciar(modo="nivelamento")
-        self.assertEqual(len(n["sondagem"]), 4)
+        self.assertEqual(set(n["sondagem"]), set(curso.NIVEIS))
         self.assertEqual(len(m.progresso()["habilidades"]), 8)
         with self.assertRaises(ValueError):
             m.desempenho(n["aula"], "pronúncia", "e", 1, 1, "texto")
@@ -137,6 +137,21 @@ class Memoria(unittest.TestCase):
         semanal = m.iniciar(modo="semanal")
         self.assertEqual(semanal["balanco"]["habilidades"][0]["acertos"], 1)
         self.assertEqual(semanal["foco"], "compreensão oral")
+
+    def test_progressao_e_escuta_anterior(self):
+        with m.banco() as db:
+            db.execute(
+                "INSERT INTO aulas(cenario,inicio,fim,nivel,acertos,perguntas) VALUES('trem','2025-01-01','2025-01-02','A1',2,2)"
+            )
+        antes = m.progresso()
+        self.assertEqual(antes["habilidades"]["compreensão oral"]["acertos"], 2)
+        self.assertIsNone(antes["progressao"]["sondar_nivel"])
+        n = m.iniciar("academia")["aula"]
+        m.encerrar(n, "Acertou o horário", "Confirmar", "A1", 1, 1)
+        perfil = m.progresso()
+        self.assertEqual(perfil["progressao"]["sondar_nivel"], "A2")
+        self.assertEqual(perfil["nivel"], "A1")
+        self.assertEqual(perfil["habilidades"]["compreensão oral"]["total"], 3)
 
     def test_comparacao(self):
         n = m.iniciar()["aula"]

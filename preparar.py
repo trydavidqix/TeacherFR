@@ -51,6 +51,9 @@ if __name__ == "__main__":
         action="store_true",
         help="Instalar modelo fonético francês opcional",
     )
+    parser.add_argument(
+        "--voz-local", action="store_true", help="Preparar as vozes locais do Piper"
+    )
     args = parser.parse_args()
     print("MCP configurado em", configurar(RAIZ, sys.executable))
     if not args.sem_modelo:
@@ -63,6 +66,16 @@ if __name__ == "__main__":
         except Exception as erro:
             print("Aviso: o ditado está pendente.", erro)
             print("Execute novamente o instalador com acesso ao Hugging Face.")
+    if args.voz_local and not args.sem_modelo:
+        import voz_local
+
+        for idioma in voz_local.VOZES:
+            try:
+                voz_local.arquivos(idioma, True)
+                voz_local.modelo(idioma)
+                print("Piper pronto para", idioma)
+            except Exception as erro:
+                print("AVISO — Piper pendente", idioma, erro)
     if args.acustica and not args.sem_modelo:
         import pronuncia
 

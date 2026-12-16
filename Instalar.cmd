@@ -23,9 +23,16 @@ py.exe -3 -m venv .bootstrap\tools || goto requisito
 :sincronizar
 echo [2/4] Sincronizando Python 3.12 e dependencias de uv.lock...
 set "EXTRA="
+set "PIPER="
+if exist ".bootstrap\piper" set "PIPER=--extra voz-local"
+for %%G in (%*) do if /i "%%~G"=="--voz-local" set "PIPER=--extra voz-local"
 if exist ".bootstrap\acustica" set "EXTRA=--extra acustica"
 for %%G in (%*) do if /i "%%~G"=="--acustica" set "EXTRA=--extra acustica"
-"%UV%" sync --locked --python 3.12 %EXTRA% || goto falha
+"%UV%" sync --locked --python 3.12 %EXTRA% %PIPER% || goto falha
+if defined PIPER (
+    if not exist ".bootstrap" mkdir ".bootstrap"
+    echo piper> .bootstrap\piper
+)
 if defined EXTRA (
     if not exist ".bootstrap" mkdir ".bootstrap"
     echo acustica> .bootstrap\acustica

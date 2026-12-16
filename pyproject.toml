@@ -9,7 +9,7 @@ dependencies = [
   "pydantic>=2.11,<3",
   "filelock>=3.16",
   "huggingface-hub>=0.34,<1",
-  "edge-tts>=7.2,<8",
+  "edge-tts>=7.4.2,<8",
   "faster-whisper>=1.1,<2",
   "sounddevice>=0.5,<1",
   "numpy>=1.26,<3",
@@ -20,6 +20,7 @@ dependencies = [
 package = false
 
 [project.optional-dependencies]
+voz-local = ["piper-tts==1.9.2"]
 acustica = ["torch>=2.8,<2.11", "transformers>=4.57.4,<5", "praat-parselmouth>=0.4.5,<0.5"]
 
 [tool.uv.sources]
@@ -29,6 +30,3 @@ torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'win32' or sys_platf
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
-
-[dependency-groups]
-sintese-teste = ["piper-tts==1.9.2"]

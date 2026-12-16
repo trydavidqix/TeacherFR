@@ -1,8 +1,8 @@
 """Planos de aula. Os dados nos diálogos são fictícios."""
 
 import json
-from pathlib import Path
 from functools import lru_cache
+from pathlib import Path
 
 ETAPAS = [
     ("Conversa livre", 3),
