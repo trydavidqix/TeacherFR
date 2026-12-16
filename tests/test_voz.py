@@ -8,6 +8,9 @@ import voz
 
 
 class Audio(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.dict(voz.REPETIR_EDGE_APOS, clear=True))
+
     def test_edge(self):
         with (
             patch.object(voz, "sintetizar", AsyncMock(return_value=b"mp3")) as online,
@@ -73,3 +76,17 @@ class Audio(unittest.TestCase):
             )
             local.assert_called_once_with("Salut", "fr", True)
             online.assert_not_called()
+
+    def test_pausa_entre_falhas_do_edge(self):
+        with (
+            patch.object(
+                voz, "sintetizar", AsyncMock(side_effect=TimeoutError)
+            ) as online,
+            patch.object(voz, "falar_windows", return_value="fr-CH"),
+        ):
+            voz.falar("Bonjour")
+            self.assertIn("Aguardando", voz.falar("Au revoir")["falha_edge"])
+            online.assert_awaited_once()
+            voz.REPETIR_EDGE_APOS["Ariane"] = 0
+            voz.falar("À bientôt")
+            self.assertEqual(online.await_count, 2)

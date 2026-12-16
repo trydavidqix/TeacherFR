@@ -121,7 +121,7 @@ Os tempos orientam o professor. Não há cronômetro rígido. Os nove cenários 
 - Ao encerrar, uma cópia consistente vai para `data/backups/`. Para restaurar, feche o Codex, guarde uma cópia da pasta `data` em outro local, renomeie o banco atual e copie o backup desejado como `data/romandie.sqlite3`. Preserve essa pasta ao atualizar ou trocar de máquina. Os backups locais não protegem contra perda do disco.
 - O Git ignora banco, backups, áudios, ambiente e configuração local. Os arquivos de memória não são criptografados pelo projeto. Proteja a conta do Windows e evite pastas compartilhadas.
 - O áudio captado fica em memória e o Whisper roda no computador. A transcrição e os dados consultados pelas ferramentas entram na conversa do Codex. No modo online o Edge recebe o texto a sintetizar. Use voz local para evitar esse envio. O Codex ainda precisa de conexão e está sujeito aos limites da sua conta.
-- Ariane e Fabrice usam fr-CH. Francisca usa pt-BR. A voz local pode ter outra variedade de francês ou português. Se não houver voz disponível, a aula continua por texto. Uma transcrição correta não prova pronúncia correta. A análise acústica requer o extra opcional.
+- Ariane e Fabrice usam fr-CH. Francisca usa pt-BR. Após uma falha, o servidor espera 45 segundos antes de tentar a mesma voz do Edge novamente. Nesse intervalo usa a alternativa local. A voz local pode ter outra variedade de francês ou português. Se não houver voz disponível, a aula continua por texto. Uma transcrição correta não prova pronúncia correta. A análise acústica requer o extra opcional.
 
 ### Se algo falhar
 

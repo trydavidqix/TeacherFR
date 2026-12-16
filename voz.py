@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 import threading
+import time
 import unicodedata
 import uuid
 from collections import OrderedDict
@@ -29,6 +30,7 @@ Idioma = Literal["fr", "pt", "auto"]
 AUDIO = threading.Lock()
 MODELO = "base"
 PARAR = threading.Event()
+REPETIR_EDGE_APOS = {}
 EM_USO = FileLock(str(Path(tempfile.gettempdir()) / "romandie-voz.lock"), timeout=0)
 CAPTURAS = OrderedDict()
 ULTIMOS = OrderedDict()
@@ -168,6 +170,8 @@ def ouvir(
             import winsound
 
             winsound.Beep(880, 150)
+        if PARAR.is_set():
+            return {"interrompido": True}
         dados = sd.rec(
             segundos * taxa, samplerate=taxa, channels=1, dtype="float32", blocking=True
         )
@@ -306,13 +310,16 @@ def falar(
 
 def _falar(texto, voz, devagar, online):
     falha = None
-    if online:
+    if online and time.monotonic() < REPETIR_EDGE_APOS.get(voz, 0):
+        falha = "Aguardando nova tentativa"
+    elif online:
         try:
             audio = asyncio.run(asyncio.wait_for(sintetizar(texto, voz, devagar), 15))
             reproduzir(audio)
             return {"motor": "Edge", "voz": VOZES[voz]}
         except Exception as exc:
             falha = type(exc).__name__
+            REPETIR_EDGE_APOS[voz] = time.monotonic() + 45
     if PARAR.is_set():
         return {"motor": "interrompido"}
     try:

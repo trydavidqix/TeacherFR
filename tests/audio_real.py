@@ -4,7 +4,7 @@ import io
 import sys
 import unittest
 import wave
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -49,6 +49,22 @@ class Real(unittest.TestCase):
         self.assertGreater(len(resultado["alinhamento"]), 20)
         self.assertGreater(resultado["f0_mediana_hz"], 70)
         self.assertGreater(resultado["fonemas_por_segundo"], 0)
+
+    def test_reproducao_sem_hardware(self):
+        # Apenas a saída física é substituída. O sinal passa por Piper e miniaudio.
+        sd = Mock()
+        sd.query_devices.return_value = {"default_samplerate": 48000}
+        with (
+            patch.dict("sys.modules", {"sounddevice": sd}),
+            patch.object(voz, "falar_windows", side_effect=RuntimeError),
+        ):
+            resultado = voz.falar("Bonjour, bienvenue à Genève.", online=False)
+        self.assertEqual(resultado["motor"], "Piper")
+        sd.play.assert_called_once()
+        self.assertEqual(sd.play.call_args.kwargs["samplerate"], 48000)
+        sinal = sd.play.call_args.args[0]
+        self.assertGreater(len(sinal), 24000)
+        self.assertGreater(float(np.std(sinal)), 0.001)
 
     def test_pausa(self):
         frase = self.audio["fr"]
