@@ -30,6 +30,11 @@ def dados():
         if aberta:
             agenda = json.loads(aberta[0]).get("planejamento", agenda)
         eventos = list(ped.tentativas(db))
+        avaliadas = {
+            (e["aula"], e["habilidade"])
+            for e in eventos
+            if e["resultado"] not in ped.INCERTOS and e["confianca"] >= 0.5
+        }
         limite = (agora.date() - timedelta(days=89)).isoformat()
         rels = [
             json.loads(r[0])
@@ -62,13 +67,7 @@ def dados():
                 serie = []
                 for rel in avaliacoes:
                     x = rel["competencias"][h]
-                    if any(
-                        e["aula"] == rel["aula"]
-                        and e["habilidade"] == h
-                        and e["resultado"] not in ped.INCERTOS
-                        and e["confianca"] >= 0.5
-                        for e in eventos
-                    ):
+                    if (rel["aula"], h) in avaliadas:
                         serie.append([rel["fim"][:10], x["pontos"], x["nivel"]])
                 series[h] = serie
             periodos[janela] = {

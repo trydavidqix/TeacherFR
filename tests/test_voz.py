@@ -146,3 +146,28 @@ class Audio(unittest.TestCase):
                     voz.falar("Salut")
             with voz.exclusivo():
                 self.assertFalse(voz.PARAR.is_set())
+
+
+class CancelamentoMCP(unittest.IsolatedAsyncioTestCase):
+    async def test_cancelar_corrotina_sinaliza_thread(self):
+        import asyncio
+        import threading
+
+        import servidor
+
+        iniciou = threading.Event()
+        parou = threading.Event()
+
+        def voz_lenta():
+            with voz.exclusivo():
+                iniciou.set()
+                if voz.PARAR.wait(4):
+                    parou.set()
+
+        with patch.dict("sys.modules", {"sounddevice": Mock()}):
+            tarefa = asyncio.create_task(servidor.em_thread(voz_lenta)())
+            self.assertTrue(await asyncio.to_thread(iniciou.wait, 2))
+            tarefa.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await tarefa
+            self.assertTrue(await asyncio.to_thread(parou.wait, 2))

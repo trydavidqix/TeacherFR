@@ -345,3 +345,14 @@ class Semanas(unittest.TestCase):
         with closing(sqlite3.connect(copias[0])) as db:
             self.assertEqual(extrair(db), original)
         m.revisar(12, 5, 3)
+
+    def test_sondagem_sem_audio_nao_trava_e_nao_promove(self):
+        self.inicio(modo="nivelamento")
+        prox = self.avaliar("pronúncia", resultado="insuficiente", confianca=0)[
+            "proxima_pergunta"
+        ]
+        self.assertEqual(prox["turno"], 2)
+        self.assertEqual(prox["nivel_tarefa"], "Pré-A1")
+        rel = self.fim()
+        self.assertEqual(rel["competencias"]["pronúncia"]["cor"], "cinza")
+        self.assertEqual(rel["resultados"], {"insuficiente": 1})

@@ -40,6 +40,14 @@ class Perfil(unittest.TestCase):
                 curso.roteiro(id, 1)["ditado"], curso.roteiro(id, 1, rodada=1)["ditado"]
             )
 
+    def test_indicadores_por_competencia(self):
+        for h in curso.METODOS:
+            self.assertEqual(len({curso.indicador(h, n) for n in curso.NIVEIS}), 7)
+        incompleto = copy.deepcopy(self.perfil)
+        del incompleto["indicadores"]["escrita"]["C2"]
+        with self.assertRaises(ValueError):
+            curso.validar(incompleto)
+
     def test_ids_rejeitados(self):
         for invalido in ("outro", "trem"):
             doc = copy.deepcopy(self.perfil)

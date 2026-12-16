@@ -11,7 +11,7 @@ from fsrs import Card, Rating, Scheduler
 from pydantic import Field
 
 import pedagogia as ped
-from curso import CENARIOS, DURACOES, METODOS, NIVEIS, roteiro
+from curso import CENARIOS, DURACOES, METODOS, NIVEIS, indicador, roteiro
 
 PASTA = Path(__file__).resolve().parent / "data"
 NIVEL = Literal["Pré-A1", "A1", "A2", "B1", "B2", "C1", "C2"]
@@ -220,6 +220,7 @@ def desempenho(
                 raise ValueError("Cartão desconhecido.")
             dados = dict(
                 nivel=nivel,
+                indicador=indicador(habilidade, nivel),
                 modalidade=modalidade,
                 resultado=resultado,
                 tipo=tipo.strip().casefold(),

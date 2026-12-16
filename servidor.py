@@ -1,6 +1,7 @@
 """Servidor MCP local de uso individual. Transporte stdio."""
 
 import asyncio
+import threading
 from functools import wraps
 
 from mcp.server.fastmcp import FastMCP
@@ -31,7 +32,18 @@ def em_thread(funcao):
     # Tanto a síntese como o PortAudio são bloqueantes para o servidor.
     @wraps(funcao)
     async def executar(*args, **kwargs):
-        return await asyncio.to_thread(funcao, *args, **kwargs)
+        # Cancelar uma coroutine não encerra a thread do PortAudio.
+        pedido = threading.Event()
+        token = voz.PEDIDO.set(pedido)
+        try:
+            return await asyncio.to_thread(funcao, *args, **kwargs)
+        except asyncio.CancelledError:
+            pedido.set()
+            if voz.ATIVO is pedido:
+                voz.interromper()
+            raise
+        finally:
+            voz.PEDIDO.reset(token)
 
     return executar
 

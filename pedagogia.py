@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from typing import Literal
 
-from curso import CENARIOS, METODOS, NIVEIS, perfil, roteiro
+from curso import CENARIOS, METODOS, NIVEIS, indicador, perfil, roteiro
 
 Resultado = Literal[
     "independente",
@@ -163,9 +163,9 @@ def classificar(lista, agora):
         historico=historico,
         regressao=alerta,
         ultima_avaliacao=lista[-1]["instante"] if lista else None,
-        proximo_nivel=nivel
-        if alerta or (nivel and confianca < 0.5)
-        else proximo(nivel),
+        proximo_nivel=(lista[-1]["nivel"] if lista else "Pré-A1")
+        if not nivel
+        else (nivel if alerta or confianca < 0.5 else proximo(nivel)),
     )
 
 
@@ -282,6 +282,7 @@ def avaliar(db, agora):
         perfis[h] = {
             **medidas,
             "conteudos": temas,
+            "nivel_praticado": lista[-1]["nivel"] if lista else None,
             "dominados": dominados,
             "dificuldades": prioridades,
             "aprendizagem": estudo,
@@ -385,11 +386,14 @@ def sondar(db, aula, minutos):
         if (
             r["modalidade"] not in ("oral", "escuta")
             or r["evento"] in vistos
-            or r["resultado"] in INCERTOS
-            or r["confianca"] < 0.7
+            or r["resultado"] == "possivel_asr"
         ):
             continue
         vistos.add(r["evento"])
+        if r["resultado"] == "insuficiente" or r["confianca"] < 0.7:
+            # Avance sem penalizar se a tarefa foi proposta e faltou evidência.
+            indice += 1
+            continue
         if certa(r) and r["resultado"] == "independente":
             nivel = min(nivel + 1, NIVEIS.index(r["nivel"]) + 1, len(NIVEIS) - 1)
         elif not certa(r):
@@ -424,8 +428,20 @@ def sondar(db, aula, minutos):
             if tipo == "escuta"
             else criterio + " " + cena["desafio"]
         )
+    habilidade = {
+        "perguntas": "compreensão oral",
+        "escuta": "compreensão oral",
+        "vocabulário ativo": "vocabulário",
+        "vocabulário passivo": "vocabulário",
+        "gramática": "gramática",
+        "fluência": "fluência",
+        "pronúncia": "pronúncia",
+        "entonação": "pronúncia",
+    }.get(tipo, "expressão oral")
     return {
         "concluida": False,
+        "habilidade": habilidade,
+        "indicador": indicador(habilidade, NIVEIS[nivel]),
         "turno": indice + 1,
         "tipo": tipo,
         "fala_base": fala,
@@ -514,10 +530,16 @@ def sequencia(db, agora, habilidades, foco, minutos, cenario_atual=None):
     ]
     if vencidos and "vocabulário" not in prioridades:
         prioridades.append("vocabulário")
-    if len(prioridades) == 1:
-        prioridades += [
-            k for k, h in habilidades.items() if h["cor"] == "amarelo" and k != foco
-        ]
+    for cor in ("amarelo", "cinza"):
+        candidatas = sorted(
+            (
+                k
+                for k, h in habilidades.items()
+                if h["cor"] == cor and k not in prioridades
+            ),
+            key=lambda k: (k in {"leitura", "escrita"}, habilidades[k]["confianca"]),
+        )
+        prioridades.extend(candidatas[: max(0, 3 - len(prioridades))])
     pausa = (
         (agora.date() - datetime.fromisoformat(ultima["fim"]).date()).days
         if ultima
@@ -527,9 +549,18 @@ def sequencia(db, agora, habilidades, foco, minutos, cenario_atual=None):
     def construir(cenario, i):
         h = prioridades[i % len(prioridades)]
         alvo = habilidades[h]
-        n = alvo["nivel"] or (
-            ultima["nivel"] if ultima and ultima["nivel"] in NIVEIS else "A1"
+        # A anotação do professor na aula anterior é só uma referência de trabalho.
+        # Nunca projetar o nível de outra competência sobre uma habilidade não avaliada.
+        n = alvo["nivel"] or alvo["nivel_praticado"] or "A1"
+        sondagem = bool(
+            alvo["nivel"]
+            and alvo["cor"] == "verde"
+            and alvo["confianca"] >= 0.55
+            and alvo["proximo_nivel"]
+            and (pausa or 0) < 14
         )
+        if sondagem:
+            n = alvo["proximo_nivel"]
         rodada = db.execute(
             "SELECT count(*) FROM aulas WHERE cenario=?", (cenario,)
         ).fetchone()[0]
@@ -544,6 +575,10 @@ def sequencia(db, agora, habilidades, foco, minutos, cenario_atual=None):
             treino = exercicio(som, sons[som]["frequencia"] + i)
             treino["task"] = "Compare o contraste e faça shadowing. Repita sem modelo."
         motivos = []
+        if sondagem:
+            motivos.append(
+                "Sondar o próximo nível em uma tarefa nova, sem alterar a estimativa atual."
+            )
         if pausa is not None and pausa >= 14:
             motivos.append(
                 f"Retorno após {pausa} dias. Verificar retenção sem rebaixar o nível."
@@ -570,6 +605,7 @@ def sequencia(db, agora, habilidades, foco, minutos, cenario_atual=None):
             "minutos": minutos,
             "foco": h,
             "nivel_tarefa": n,
+            "indicador": indicador(h, n),
             "objetivo": base["objetivo"],
             "justificativa": " ".join(motivos),
             "metodo": alvo["objetivo"],
@@ -597,6 +633,7 @@ def sequencia(db, agora, habilidades, foco, minutos, cenario_atual=None):
         k: {
             "nivel": v["proximo_nivel"],
             "objetivo": v["objetivo"],
+            "indicador": indicador(k, v["proximo_nivel"] or "C2"),
             "tarefa": perfil()[proximas[0]["cenario"]]["levels"][
                 v["proximo_nivel"] or "C2"
             ],
@@ -608,7 +645,7 @@ def sequencia(db, agora, habilidades, foco, minutos, cenario_atual=None):
         "proximas": proximas,
         "semana": {
             "meta_minutos": pref["meta_minutos"],
-            "objetivos": [a["verificar"] for a in proximas],
+            "objetivos": [a["titulo"] + " — " + a["verificar"] for a in proximas],
             "cartoes": vencidos,
         },
         "mes": [
@@ -659,6 +696,7 @@ def relatorio(db, aula, perfis, agenda):
     return {
         "aula": aula,
         "tema": linha["cenario"],
+        "nivel_de_trabalho": linha["nivel"],
         "fim": linha["fim"],
         "resumo": linha["resumo"],
         "segundos_ativos": db.execute(

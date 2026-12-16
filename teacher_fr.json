@@ -1749,5 +1749,79 @@
     "sport",
     "voyages",
     "travail et logement en Suisse"
-  ]
+  ],
+  "indicadores": {
+    "compreensão oral": {
+      "Pré-A1": "Reagir ao próprio nome ou a um número isolado em fala lenta.",
+      "A1": "Identificar destino e horário numa pergunta curta e pausada.",
+      "A2": "Recuperar informações explícitas de um aviso cotidiano claro.",
+      "B1": "Reconstruir o essencial de um relato claro sobre trabalho ou viagem.",
+      "B2": "Distinguir posições e argumentos de uma reunião em ritmo habitual.",
+      "C1": "Reconhecer ressalvas e atitudes implícitas numa exposição pouco estruturada.",
+      "C2": "Explicar subentendidos e mudanças sutis de intenção em fala rápida de diferentes registros."
+    },
+    "expressão oral": {
+      "Pré-A1": "Indicar nome ou destino com uma expressão isolada.",
+      "A1": "Apresentar-se e fazer um pedido simples a um interlocutor cooperativo.",
+      "A2": "Trocar informações para resolver uma transação previsível.",
+      "B1": "Explicar uma dificuldade inesperada e negociar uma saída viável.",
+      "B2": "Defender uma escolha e responder a uma objeção com exemplos.",
+      "C1": "Adaptar um argumento complexo ao interlocutor e esclarecer ambiguidades.",
+      "C2": "Reformular com precisão, preservando nuances, humor e intenção em outra situação."
+    },
+    "pronúncia": {
+      "Pré-A1": "Tornar uma palavra familiar reconhecível ao interlocutor.",
+      "A1": "Fazer-se entender com expressões curtas e familiares, com repetição se preciso.",
+      "A2": "Manter inteligibilidade em trocas simples, reparando um contraste quando necessário.",
+      "B1": "Produzir um relato compreensível com agrupamentos sonoros perceptíveis.",
+      "B2": "Usar acentos de grupo e entonação para destacar um contraste relevante.",
+      "C1": "Variar o fraseado para comunicar atitude e foco com precisão.",
+      "C2": "Explorar recursos prosódicos sutis para desfazer ambiguidades sem exigir um sotaque específico."
+    },
+    "gramática": {
+      "Pré-A1": "Recuperar um bloco memorizado em contexto.",
+      "A1": "Combinar sujeito e verbo em uma frase simples sobre si.",
+      "A2": "Alternar perguntas e afirmações com estruturas simples em uma rotina.",
+      "B1": "Distinguir sequência de eventos e circunstâncias num relato passado.",
+      "B2": "Articular hipóteses e consequências mantendo o sentido e a correção geral.",
+      "C1": "Manter controle gramatical ao qualificar afirmações complexas sem roteiro.",
+      "C2": "Reformular construções complexas com precisão mesmo sob demanda de atenção simultânea."
+    },
+    "vocabulário": {
+      "Pré-A1": "Reconhecer uma palavra familiar associada a um objeto.",
+      "A1": "Nomear itens básicos e recuperar fórmulas de cortesia.",
+      "A2": "Selecionar expressões suficientes para resolver uma necessidade cotidiana.",
+      "B1": "Descrever um termo desconhecido por paráfrase num contexto familiar.",
+      "B2": "Alternar formulações para explicar decisões de trabalho e evitar repetição.",
+      "C1": "Selecionar colocações e registro apropriados para públicos diferentes.",
+      "C2": "Mobilizar expressões idiomáticas e conotações com precisão e transparência."
+    },
+    "fluência": {
+      "Pré-A1": "Responder com um bloco curto entre pausas.",
+      "A1": "Produzir enunciados breves mesmo com pausas para buscar palavras.",
+      "A2": "Manter uma troca previsível com encadeamento simples e reformulações.",
+      "B1": "Sustentar uma narrativa compreensível apesar de hesitações de planejamento.",
+      "B2": "Manter a interação espontânea com ritmo suficientemente regular.",
+      "C1": "Desenvolver ideias complexas com reformulações discretas.",
+      "C2": "Sustentar um fluxo natural e ajustar ritmo e pausas às nuances da interação."
+    },
+    "leitura": {
+      "Pré-A1": "Reconhecer um nome ou símbolo escrito em uma placa.",
+      "A1": "Localizar a via e o destino em um painel escrito simples.",
+      "A2": "Encontrar uma condição explícita em um anúncio curto de aluguel.",
+      "B1": "Identificar instruções e justificativas em um comunicado da régie.",
+      "B2": "Comparar argumentos e exceções em propostas profissionais escritas.",
+      "C1": "Interpretar intenção implícita e organização de um texto extenso especializado.",
+      "C2": "Explicar ambiguidades estilísticas e perspectivas em textos densos de gêneros distintos."
+    },
+    "escrita": {
+      "Pré-A1": "Preencher o próprio nome em um formulário simples.",
+      "A1": "Escrever frases breves sobre dados pessoais fictícios.",
+      "A2": "Redigir um pedido curto de alteração de horário.",
+      "B1": "Redigir mensagem conectada que relate um problema e proponha solução.",
+      "B2": "Estruturar uma proposta comparando benefícios e riscos.",
+      "C1": "Redigir síntese complexa com hierarquia de informações e registro adequado.",
+      "C2": "Reescrever uma análise para outro público preservando nuances retóricas e precisão."
+    }
+  }
 }

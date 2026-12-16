@@ -59,6 +59,11 @@ METODOS = {
 
 
 def validar(perfil):
+    if set(perfil["indicadores"]) != set(METODOS) or any(
+        set(itens) != set(NIVEIS) or not all(itens.values())
+        for itens in perfil["indicadores"].values()
+    ):
+        raise ValueError("Indicadores de competência incompletos.")
     cenas = perfil["scenarios"]
     ids = [c["id"] for c in cenas]
     if len(set(ids)) != len(ids) or set(ids) != set(IDS):
@@ -124,3 +129,8 @@ def roteiro(cenario, etapa, minutos=30, rodada=0, nivel="A1"):
         "desafio": cena["levels"][nivel],
         "criterios": cena["criteria"],
     }
+
+
+def indicador(habilidade, nivel):
+    """Tarefas indicativas locais inspiradas no CEFR, sem pretensão de certificação."""
+    return _DADOS["indicadores"][habilidade][nivel]

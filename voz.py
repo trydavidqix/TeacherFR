@@ -11,6 +11,7 @@ import unicodedata
 import uuid
 from collections import OrderedDict
 from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -31,6 +32,8 @@ Idioma = Literal["fr", "pt", "auto"]
 AUDIO = threading.Lock()
 MODELO = "base"
 PARAR = threading.Event()
+PEDIDO = ContextVar("pedido_voz", default=None)
+ATIVO = None
 ULTIMO_SOM = 0.0
 REPETIR_EDGE_APOS = {}
 EM_USO = FileLock(str(Path(tempfile.gettempdir()) / "romandie-voz.lock"), timeout=0)
@@ -74,13 +77,18 @@ def _guardar(cache, chave, valor):
 
 @contextmanager
 def exclusivo():
+    global ATIVO
     if not AUDIO.acquire(blocking=False):
         raise RuntimeError("Áudio em uso. Aguarde o fim do turno.")
     try:
         PARAR.clear()
+        ATIVO = PEDIDO.get()
+        if ATIVO is not None and ATIVO.is_set():
+            raise RuntimeError("Pedido cancelado antes de iniciar.")
         with EM_USO:
             yield
     finally:
+        ATIVO = None
         AUDIO.release()
 
 
@@ -221,7 +229,14 @@ def _ouvir(idioma, limite, referencia, evento, tipo, adaptativa):
     if PARAR.is_set():
         return {"interrompido": True}
     if referencia and not resposta.get("comando") and resposta.get("idioma") == "fr":
-        analise = pronuncia.analisar(audio, referencia)
+        try:
+            analise = pronuncia.analisar(audio, referencia)
+        except Exception as erro:
+            analise = {
+                "aviso": f"Análise indisponível ({type(erro).__name__}). Continue sem pontuação."
+            }
+        if PARAR.is_set():
+            return {"interrompido": True}
         resposta["analise"] = analise
         if "duracao_s" in analise:
             chave = uuid.uuid4().hex
